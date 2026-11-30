@@ -12,7 +12,8 @@
 #   mkdir -p /var/www/website-txepro/web
 #   git clone -b main <repo> /var/www/website-txepro/web
 #   printf 'NEXT_PUBLIC_API_BASE=https://api.txepro.vn\n' > /var/www/website-txepro/web/.env.production
-#   Cài Node 24 (nvm), pm2: npm i -g pm2
+#   Cài Node 24, pm2. Process txepro-web chạy dưới user txepro.
+#   systemd: pm2-txepro.service (enable) + pm2 save → tự lên sau reboot.
 #   Nginx reverse proxy tới 127.0.0.1:3000
 #
 # User deploy cần NOPASSWD cho nginx reload, hoặc reload nginx thủ công sau deploy.
@@ -113,9 +114,38 @@ jobs:
             echo "Runtime NODE_ENV: $NODE_ENV"
             npm run build
 
-            pm2 delete "$PM2_NAME" >/dev/null 2>&1 || true
-            pm2 start npm --name "$PM2_NAME" --cwd "$APP_DIR" --time -- start
-            pm2 save
+            # Run the site under user txepro so pm2-txepro.service resurrects it on reboot.
+            APP_USER=txepro
+            APP_PM2_HOME="/home/${APP_USER}/.pm2"
+            if id "$APP_USER" >/dev/null 2>&1; then
+              chown -R "$APP_USER:$APP_USER" "$APP_DIR"
+              pm2_web() {
+                sudo -n -u "$APP_USER" -H env \
+                  PATH="/usr/local/bin:/usr/bin:/bin" \
+                  PM2_HOME="$APP_PM2_HOME" \
+                  NODE_ENV=production \
+                  pm2 "$@"
+              }
+              # Stop a leftover root-owned copy so port 3000 is free.
+              pm2 delete "$PM2_NAME" >/dev/null 2>&1 || true
+              pm2 save >/dev/null 2>&1 || true
+            else
+              pm2_web() { env NODE_ENV=production pm2 "$@"; }
+            fi
+
+            if pm2_web describe "$PM2_NAME" >/dev/null 2>&1; then
+              pm2_web restart "$PM2_NAME" --update-env
+            else
+              pm2_web start npm --name "$PM2_NAME" --cwd "$APP_DIR" --time -- start
+            fi
+            pm2_web save
+
+            if sudo -n systemctl enable --now pm2-txepro.service >/dev/null 2>&1 \
+              || sudo -n systemctl enable --now "pm2-$(id -un).service" >/dev/null 2>&1; then
+              echo "PM2 systemd unit enabled for reboot."
+            else
+              echo "WARN: could not enable pm2 systemd unit. On VPS run: pm2 startup && pm2 save"
+            fi
 
             if sudo -n /usr/sbin/nginx -t && sudo -n /bin/systemctl reload nginx; then
               echo "Nginx: config OK and reloaded."
