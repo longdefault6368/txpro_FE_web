@@ -36,7 +36,7 @@ export default function Header() {
     { href: "/tin-tuc", name: c("Tin tức", "News", "资讯") },
     { href: "/tracking", name: c("Theo dõi đơn hàng", "Track an order", "订单追踪") },
     { href: "/tro-giup", name: c("Trợ giúp", "Help", "帮助") },
-    { href: session ? '/doi-tac' : '/doi-tac/dang-nhap', name: c("Đối tác Affiliate", "Affiliate", "合作伙伴") },
+    { href: session ? '/doi-tac' : '/doi-tac/dang-nhap', name: c("Affiliate", "Affiliate", "Affiliate") },
   ];
   const serviceItems = [
     { href: "/chu-hang/form-tao-don", label: c("Tìm xe", "Find a vehicle", "找车"), description: c("Chọn phương tiện cho hành trình của bạn", "Find a vehicle for your journey", "为行程选择合适车辆"), icon: "search" as const },
