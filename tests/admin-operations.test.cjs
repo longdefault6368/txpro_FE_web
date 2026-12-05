@@ -32,6 +32,53 @@ const states = loadSource('utils/admin-order-state.ts');
 const posts = loadSource('utils/admin-driver-post.ts');
 const finance = loadSource('components/admin/OrderFinancialSummary.tsx');
 const operations = loadSource('components/admin/DriverPostOperations.tsx').default;
+const adminAccess = loadSource('utils/admin-access.ts');
+const adminRoles = loadSource('config/admin-roles.ts');
+const revenue = loadSource('app/admin/revenue/page.tsx').default;
+const revenueDates = loadSource('utils/admin-revenue-period.ts');
+const revenueHeaders = loadSource('components/admin/RevenueTransactionHeaders.tsx');
+
+test('ledger headers offer six sortable buttons with accessible direction and predictable toggling', () => {
+  const html = renderToStaticMarkup(React.createElement('table', null,
+    React.createElement('thead', null, React.createElement('tr', null,
+      React.createElement(revenueHeaders.default, { sort: { key: 'amount', direction: 'asc' }, onSort: () => {} })))));
+  assert.equal((html.match(/<button /g) || []).length, 6);
+  assert.equal((html.match(/aria-sort="ascending"/g) || []).length, 1);
+  assert.equal((html.match(/aria-sort="none"/g) || []).length, 5);
+  for (const label of ['Thời gian VN', 'Tài khoản', 'Giao dịch', 'Số tiền', 'Trạng thái', 'Tham chiếu']) {
+    assert.ok(html.includes(`Sắp xếp theo ${label}`));
+  }
+  assert.deepEqual(revenueHeaders.nextRevenueSort({ key: 'createdAt', direction: 'desc' }, 'amount'), { key: 'amount', direction: 'asc' });
+  assert.deepEqual(revenueHeaders.nextRevenueSort({ key: 'amount', direction: 'asc' }, 'amount'), { key: 'amount', direction: 'desc' });
+  assert.deepEqual(revenueHeaders.nextRevenueSort({ key: 'amount', direction: 'desc' }, 'amount'), { key: 'amount', direction: 'asc' });
+});
+
+test('revenue defaults to 30 inclusive Vietnam days across month/year boundaries', () => {
+  assert.deepEqual(revenueDates.revenuePeriod('last30', new Date('2026-12-05T14:00:00Z')), { start: '2026-11-06', end: '2026-12-05' });
+  assert.deepEqual(revenueDates.revenuePeriod('month', new Date('2026-12-05T14:00:00Z')), { start: '2026-12-01', end: '2026-12-05' });
+  assert.deepEqual(revenueDates.revenuePeriod('previousMonth', new Date('2026-12-05T14:00:00Z')), { start: '2026-11-01', end: '2026-11-30' });
+  assert.deepEqual(revenueDates.revenuePeriod('previousMonth', new Date('2027-01-05T14:00:00Z')), { start: '2026-12-01', end: '2026-12-31' });
+  assert.deepEqual(revenueDates.revenuePeriod('previousMonth', new Date('2024-03-05T14:00:00Z')), { start: '2024-02-01', end: '2024-02-29' });
+  assert.equal(revenueDates.revenueVietnamDay(new Date('2026-11-30T17:00:00Z')), '2026-12-01');
+});
+
+test('revenue requires its own permission instead of overview or analytics-only access', () => {
+  assert.equal(adminAccess.canAccessAdminPath('/admin/revenue', 'super_admin', []), true);
+  assert.equal(adminAccess.canAccessAdminPath('/admin/revenue', 'accountant', ['/admin/revenue']), true);
+  assert.equal(adminAccess.canAccessAdminPath('/admin/revenue', 'cskh', ['/admin/support']), false);
+  assert.equal(adminAccess.canAccessAdminPath('/admin/revenue', 'accountant', ['/admin/analytics']), false);
+  assert.equal(adminAccess.canAccessAdminPath('/admin/revenue', 'operations', ['/admin']), false);
+  assert.ok(adminRoles.DEFAULT_ROLE_PERMISSIONS.accountant.includes('/admin/revenue'));
+  assert.ok(adminRoles.ADMIN_PERMISSION_MODULES.some(module => module.path === '/admin/revenue' && module.category === 'finance'));
+});
+
+test('revenue renders distinct reports and filters without invented totals', () => {
+  const html = renderToStaticMarkup(React.createElement(revenue));
+  for (const label of ['Doanh thu', 'Giao dịch ví', 'Doanh thu chuyến', 'Theo tài khoản', 'Từ ngày', 'Đến ngày', 'Xuất CSV', 'Đang tổng hợp số liệu']) {
+    assert.ok(html.includes(label), label);
+  }
+  assert.doesNotMatch(html, /Nạp\/rút và ký quỹ là dòng tiền ví/);
+});
 const truck = { type: 'Xe tải', vehicleTypeParent: 'Xe tải', capacity: 20 };
 
 test('progress uses persisted arrival flags, not current location or a completed status guess', () => {

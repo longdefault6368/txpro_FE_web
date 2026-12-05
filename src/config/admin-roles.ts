@@ -19,7 +19,7 @@ export const ADMIN_ROLE_CONFIG: Record<AdminRole, {
     shortLabel: "Vận Hành",
     badgeClass: "bg-blue-100 text-blue-800 border-blue-200",
     color: "#2563eb",
-    allowedPaths: ["/admin", "/admin/notifications", "/admin/attendance", "/admin/users", "/admin/orders", "/admin/incidents", "/admin/analytics", "/admin/support", "/admin/contacts", "/admin/tuyen-dung", "/admin/email-marketing", "/admin/news"],
+    allowedPaths: ["/admin", "/admin/notifications", "/admin/attendance", "/admin/users", "/admin/orders", "/admin/incidents", "/admin/analytics", "/admin/revenue", "/admin/support", "/admin/contacts", "/admin/tuyen-dung", "/admin/email-marketing", "/admin/news"],
   },
   dispatcher: {
     label: "Điều Phối Viên",
@@ -47,7 +47,7 @@ export const ADMIN_ROLE_CONFIG: Record<AdminRole, {
     shortLabel: "Kế Toán",
     badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-200",
     color: "#4f46e5",
-    allowedPaths: ["/admin/analytics", "/admin/orders", "/admin/notifications", "/admin/attendance"],
+    allowedPaths: ["/admin/analytics", "/admin/revenue", "/admin/orders", "/admin/notifications", "/admin/attendance"],
   },
 };
 
@@ -60,6 +60,7 @@ export interface AdminPermissionModule {
 }
 
 export const ADMIN_PERMISSION_MODULES: AdminPermissionModule[] = [
+  { id: "revenue", name: "Doanh Thu & Giao Dịch", description: "Báo cáo chuyến xe, nhật ký ví và xuất số liệu đối soát", path: "/admin/revenue", category: "finance" },
   {
     id: "dashboard",
     name: "Tổng Quan & Chỉ Số",
@@ -170,9 +171,9 @@ export const ADMIN_PERMISSION_MODULES: AdminPermissionModule[] = [
 
 export const DEFAULT_ROLE_PERMISSIONS: Record<AdminRole, string[]> = {
   super_admin: ["*"],
-  operations: ["/admin", "/admin/notifications", "/admin/attendance", "/admin/users", "/admin/orders", "/admin/incidents", "/admin/analytics", "/admin/support", "/admin/contacts", "/admin/tuyen-dung", "/admin/email-marketing", "/admin/news", "/admin/affiliates"],
+  operations: ["/admin", "/admin/notifications", "/admin/attendance", "/admin/users", "/admin/orders", "/admin/incidents", "/admin/analytics", "/admin/revenue", "/admin/support", "/admin/contacts", "/admin/tuyen-dung", "/admin/email-marketing", "/admin/news", "/admin/affiliates"],
   dispatcher: ["/admin", "/admin/notifications", "/admin/attendance", "/admin/orders", "/admin/incidents", "/admin/support"],
   kyc_officer: ["/admin/notifications", "/admin/attendance", "/admin/users"],
   cskh: ["/admin/notifications", "/admin/attendance", "/admin/incidents", "/admin/support", "/admin/contacts", "/admin/tuyen-dung", "/admin/email-marketing"],
-  accountant: ["/admin/notifications", "/admin/attendance", "/admin/orders", "/admin/analytics", "/admin/affiliates"],
+  accountant: ["/admin/notifications", "/admin/attendance", "/admin/orders", "/admin/analytics", "/admin/revenue", "/admin/affiliates"],
 };

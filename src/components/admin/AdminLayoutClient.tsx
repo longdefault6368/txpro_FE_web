@@ -84,6 +84,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   { href: "/admin/incidents", icon: ShieldAlert, label: "Xử Lý Tranh Chấp", roles: ["super_admin", "operations", "dispatcher", "cskh"] },
   { href: "/admin/analytics", icon: BarChart3, label: "Phân Tích", roles: ["super_admin", "operations", "accountant"] },
+  { href: "/admin/revenue", icon: BarChart3, label: "Doanh Thu", roles: ["super_admin", "operations", "accountant"] },
   { href: "/admin/affiliates", icon: Users, label: "Đối Tác & Giới Thiệu", roles: ["super_admin", "operations", "accountant"] },
   { href: "/admin/support", icon: Headset, label: "Hỗ trợ & Live Chat", roles: ["super_admin", "operations", "dispatcher", "cskh"] },
   { href: "/admin/contacts", icon: Mail, label: "Liên Hệ Website", roles: ["super_admin", "operations", "cskh"] },
