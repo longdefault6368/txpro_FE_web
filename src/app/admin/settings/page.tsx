@@ -1,5 +1,7 @@
 "use client";
 
+import WebsiteAiSettings from "./WebsiteAiSettings";
+
 import { useState, useEffect } from "react";
 import { fetchWithAuth, API_BASE } from "@/utils/api";
 import {
@@ -482,6 +484,7 @@ export default function AdminSettingsPage() {
 
   return (
     <div className="space-y-6 pb-12">
+      <WebsiteAiSettings />
       {/* Toast Notifications */}
       {successMsg && (
         <div className="fixed bottom-5 right-5 bg-emerald-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-2.5 z-50 text-sm font-semibold animate-fade-in">

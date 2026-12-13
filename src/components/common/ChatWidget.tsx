@@ -113,11 +113,14 @@ export default function ChatWidget() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages: chatHistory }),
+        body: JSON.stringify({ messages: chatHistory.slice(-10).map(m => ({ role: m.role, content: m.content.slice(0, 1500) })) }),
       });
 
       if (!response.ok) {
-        throw new Error("API call failed");
+        const failure = await response.json().catch(() => ({}));
+        const text = failure.error || "Trợ lý chưa sẵn sàng. Vui lòng sử dụng trang Liên hệ.";
+        onChunk(text);
+        return text;
       }
 
       const reader = response.body?.getReader();

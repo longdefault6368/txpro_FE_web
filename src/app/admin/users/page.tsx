@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { fetchWithAuth, API_BASE } from "@/utils/api";
 import { AccountClosureActions, type AccountClosure } from "./account-closure-actions";
+import { VehicleApplicationReviews } from "./vehicle-application-reviews";
+import VoucherGiftForm from "./voucher-gift-form";
+import UserNotificationHistory from "./user-notification-history";
 import { useToast } from "@/context/ToastContext";
 import { getServerMediaUrl, normalizePersistedImagePath } from "@/utils/media";
 import { getVehicleCapabilities } from "@/utils/vehicleCapabilities";
@@ -14,7 +17,7 @@ import {
   MessageSquare, Send, Eye, ZoomIn, FileText, CheckCircle2, XCircle, Clock, ExternalLink, RefreshCw, Layers,
   Truck, Plus, Car, MapPin, Box, Upload, Info, Camera,
   TrendingUp, BarChart3, DollarSign, Receipt, Coins, CreditCard, Users, PackageCheck, Package,
-  ArrowUpRight, ArrowDownRight, Sparkles, Navigation, ArrowRight, PackageOpen, Wallet, Save
+  ArrowUpRight, ArrowDownRight, Sparkles, Navigation, ArrowRight, PackageOpen, Wallet, Save, Gift, Ticket, Bell
 } from "lucide-react";
 // Interfaces
 interface VehicleItem {
@@ -34,6 +37,7 @@ interface VehicleItem {
     width?: number | null;
     height?: number | null;
   } | null;
+  documentPolicy?: { decision?: string; reason?: string; plateColor?: string };
   plateNumber: string;
   licenseImages: string[];
   operatingProvinceCode?: string | null;
@@ -461,6 +465,10 @@ function AdminUsersContent() {
   const [walletGiftAmount, setWalletGiftAmount] = useState("");
   const [walletGiftReason, setWalletGiftReason] = useState("Admin tặng tiền hỗ trợ");
   const [walletGifting, setWalletGifting] = useState(false);
+  const walletGiftingRef = useRef(false);
+  const [giftMode, setGiftMode] = useState<"money" | "voucher">("money");
+  const [voucherGifting, setVoucherGifting] = useState(false);
+  const [notificationHistoryUser, setNotificationHistoryUser] = useState<User | null>(null);
   const [showChatModal, setShowChatModal] = useState(false);
 
   const [userOrderStatsMap, setUserOrderStatsMap] = useState<Record<string, UserOrderStat>>({});
@@ -1922,6 +1930,7 @@ function AdminUsersContent() {
   };
 
   const openWalletGiftModal = async (user: User) => {
+    setGiftMode("money");
     setWalletGiftUser(user);
     setWalletGiftAmount("");
     setWalletGiftReason("Admin tặng tiền hỗ trợ");
@@ -1946,7 +1955,7 @@ function AdminUsersContent() {
 
   const handleGiftWalletSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!walletGiftUser) return;
+    if (!walletGiftUser || walletGiftingRef.current) return;
     const amount = parseGiftAmount(walletGiftAmount);
     const reason = walletGiftReason.trim();
     if (amount < 1000) {
@@ -1959,6 +1968,7 @@ function AdminUsersContent() {
       return showToast(false, "Vui lòng nhập lý do tặng tiền");
     }
 
+    walletGiftingRef.current = true;
     setWalletGifting(true);
     try {
       const res = await fetchWithAuth(`${API_BASE}/admin/users/${walletGiftUser._id}/wallet/gift`, {
@@ -1988,6 +1998,7 @@ function AdminUsersContent() {
     } catch (err: any) {
       showToast(false, err.message || "Lỗi tặng tiền");
     } finally {
+      walletGiftingRef.current = false;
       setWalletGifting(false);
     }
   };
@@ -2382,7 +2393,7 @@ function AdminUsersContent() {
                         </th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[200px]">Họ và Tên</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[160px]">Số điện thoại / Email</th>
-                        <th className="py-4 px-6 whitespace-nowrap min-w-[150px]">Ví tiền</th>
+                        <th className="py-4 px-6 whitespace-nowrap min-w-[150px]">Tặng</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[130px]">Vai trò</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[210px]">Đơn & Tiền Giao Dịch</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[140px]">Xác minh eKYC</th>
@@ -2464,14 +2475,14 @@ function AdminUsersContent() {
                               onClick={() => openWalletGiftModal(user)}
                               disabled={Boolean(user.deletedAt)}
                               className="group text-left p-2 -m-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer block disabled:cursor-not-allowed disabled:opacity-50"
-                              title="Nhấn để tặng tiền vào ví người dùng"
+                              title="Tặng tiền hoặc voucher cho người dùng"
                             >
                               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
                                 <Wallet className="w-3.5 h-3.5" />
                                 {formatCurrency(user.wallet?.mainBalance ?? 0, true)}
                               </span>
                               <p className="mt-1 text-[10px] font-semibold text-emerald-600/80 group-hover:text-emerald-700">
-                                Tặng tiền
+                                <span className="inline-flex items-center gap-1"><Gift className="h-3 w-3" />Tặng tiền / voucher</span>
                               </p>
                             </button>
                           </td>
@@ -2610,6 +2621,7 @@ function AdminUsersContent() {
                           {/* Actions */}
                           <td className="py-4.5 px-6 text-right whitespace-nowrap">
                             <div className="flex justify-end gap-2">
+                              <button type="button" onClick={() => setNotificationHistoryUser(user)} title="Xem toàn bộ lịch sử thông báo" className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600"><Bell className="h-4 w-4" /></button>
                               {/* View Orders & Financials */}
                               <button
                                 onClick={() => handleOpenUserOrdersModal(user)}
@@ -2741,6 +2753,8 @@ function AdminUsersContent() {
             )}
           </div>
         </div>
+
+      {notificationHistoryUser && <UserNotificationHistory key={notificationHistoryUser._id} user={notificationHistoryUser} onClose={() => setNotificationHistoryUser(null)} />}
 
       {/* --- ADD USER MODAL --- */}
       {showAddModal && (
@@ -3183,6 +3197,7 @@ function AdminUsersContent() {
                   {/* TAB 1: VEHICLES LIST FOR DRIVER */}
                   {formData.role === "tai-xe" && editModalTab === "vehicles" ? (
                     <div className="space-y-4">
+                      {currentUser && <VehicleApplicationReviews key={currentUser._id} userId={currentUser._id} onApproved={() => void loadUserVehicles(currentUser._id)} />}
                       {/* Loading State */}
                       {loadingVehicles ? (
                         <div className="py-16 flex flex-col items-center justify-center text-slate-400 gap-3">
@@ -3241,6 +3256,10 @@ function AdminUsersContent() {
                                 </div>
                               </div>
 
+                              {veh.documentPolicy && <div className="mb-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+                                <strong>{veh.documentPolicy.decision === "approved" ? "Hồ sơ đã được duyệt" : veh.documentPolicy.decision === "blocked" ? "Chưa đủ điều kiện hoạt động: cần biển vàng" : "Hồ sơ chờ quản trị viên kiểm tra"}</strong>
+                                <p>{({ construction_image_uploaded: "Đã tải ảnh xe công trình (nhóm 2)", registration_unclear: "Cà vẹt chưa rõ, cần chụp lại", registration_plate_mismatch: "Biển số cà vẹt không khớp hồ sơ", vehicle_photo_unclear: "Chưa đọc được biển số trên ảnh xe", vehicle_plate_mismatch: "Biển số trên ảnh xe không khớp cà vẹt", vehicle_type_unclear_or_mismatch: "Ảnh chưa rõ hoặc không khớp loại phương tiện đã chọn", registration_photos_matched: "Biển số ảnh xe và cà vẹt khớp (nhóm 1)", commercial_registration_matched: "Cà vẹt có V và biển số khớp (nhóm 3)", registration_non_commercial: "Cà vẹt có T, cần cập nhật hồ sơ biển vàng", commercial_marker_required: "Cà vẹt đọc rõ nhưng không có V", registration_marker_unclear: "Chưa đọc chắc chắn V, cần kiểm tra", vehicle_group_unconfigured: "Loại xe chưa được xếp nhóm kiểm duyệt", required_images_missing: "Thiếu ảnh bắt buộc", construction_requires_admin: "Xe công trình cần kiểm tra đúng nhóm phương tiện", ai_unavailable: "AI chưa sẵn sàng, cần kiểm tra thủ công", ai_daily_limit: "Đã đạt giới hạn phân tích hôm nay", ai_provider_error: "Dịch vụ AI chưa phản hồi", registration_unclear_or_mismatch: "Cà vẹt chưa rõ hoặc biển số không khớp", vehicle_photo_unclear_or_mismatch: "Ảnh xe chưa rõ hoặc biển số không khớp", plate_color_unclear: "Chưa xác định được màu biển", vehicle_group_mismatch: "Nhóm xe không khớp ảnh", yellow_plate_required: "Cần cập nhật ảnh biển vàng phù hợp", yellow_plate_registration_matched: "Biển vàng và cà vẹt khớp", motorcycle_registration_matched: "Cà vẹt xe máy khớp", admin_approved: "Quản trị viên đã duyệt" } as Record<string, string>)[veh.documentPolicy.reason || ""] || "Cần kiểm tra ảnh hồ sơ"}</p>
+                              </div>}
                               {/* Specs grid */}
                               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
                                 <div className="bg-slate-50/80 rounded-xl p-2 border border-slate-100">
@@ -4457,9 +4476,11 @@ function AdminUsersContent() {
 
       {showWalletGiftModal && walletGiftUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="bg-white rounded-3xl w-full max-w-md p-8 relative shadow-2xl border border-slate-100 animate-scale-up">
+          <div role="dialog" aria-modal="true" aria-labelledby="user-gift-title" className="bg-white rounded-3xl w-full max-w-md p-6 sm:p-8 relative shadow-2xl border border-slate-100 animate-scale-up max-h-[90dvh] overflow-y-auto">
             <button
               type="button"
+              disabled={walletGifting || voucherGifting}
+              aria-label="Đóng tặng quà"
               onClick={() => {
                 setShowWalletGiftModal(false);
                 setWalletGiftUser(null);
@@ -4469,16 +4490,23 @@ function AdminUsersContent() {
               <X className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 mb-2">
-              <Wallet className="w-5 h-5 text-emerald-600" />
-              <h3 className="text-xl font-bold text-slate-900">Tặng tiền vào ví</h3>
+              <Gift className="w-5 h-5 text-emerald-600" />
+              <h3 id="user-gift-title" className="text-xl font-bold text-slate-900">Tặng ưu đãi</h3>
             </div>
             <p className="text-slate-400 text-xs mb-5">
-              Cộng tiền từ admin vào ví của{" "}
+              Tặng cho{" "}
               <span className="font-bold text-slate-700">
                 {walletGiftUser.name || walletGiftUser.phone || "người dùng"}
               </span>
               .
+              {walletGiftUser.role === "tai-xe" ? " · Tài xế" : walletGiftUser.role === "chu-hang" ? " · Chủ hàng" : ""}
             </p>
+            <div className="mb-5 flex gap-1 rounded-xl bg-slate-100 p-1" aria-label="Loại quà tặng">
+              {([ ["money", "Tặng tiền", Wallet], ["voucher", "Tặng voucher", Ticket] ] as const).map(([mode, label, Icon]) => (
+                <button key={mode} type="button" aria-pressed={giftMode === mode} disabled={walletGifting || voucherGifting} onClick={() => setGiftMode(mode)} className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 ${giftMode === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}><Icon className="h-4 w-4" />{label}</button>
+              ))}
+            </div>
+            {giftMode === "voucher" ? <VoucherGiftForm key={walletGiftUser._id} user={walletGiftUser} onBusyChange={setVoucherGifting} onDone={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} onCancel={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} /> : <>
             <div className="mb-5 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
                 Số dư hiện tại
@@ -4488,6 +4516,7 @@ function AdminUsersContent() {
               </p>
             </div>
             <form onSubmit={handleGiftWalletSubmit} className="space-y-4">
+              <fieldset disabled={walletGifting} className="space-y-4">
               <div>
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-wider pl-1">
                   Số tiền tặng
@@ -4551,7 +4580,9 @@ function AdminUsersContent() {
                   {walletGifting ? "Đang tặng..." : "Xác nhận tặng"}
                 </button>
               </div>
+              </fieldset>
             </form>
+            </>}
           </div>
         </div>
       )}
