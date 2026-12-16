@@ -1,4 +1,6 @@
 "use client";
+import AppUpdateSettings from "./AppUpdateSettings";
+import IosAppUpdateSettings from "./IosAppUpdateSettings";
 
 import WebsiteAiSettings from "./WebsiteAiSettings";
 
@@ -1378,6 +1380,8 @@ export default function AdminSettingsPage() {
       )}
 
       {/* TAB 3: SYSTEM & OPERATIONS PARAMETERS */}
+      {activeTab === "operations" && <AppUpdateSettings />}
+      {activeTab === "operations" && <IosAppUpdateSettings />}
       {activeTab === "operations" && (
         <div className="max-w-4xl bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4">
