@@ -1,6 +1,7 @@
 "use client";
 import AppUpdateSettings from "./AppUpdateSettings";
 import IosAppUpdateSettings from "./IosAppUpdateSettings";
+import SocialLinksSettings from "./SocialLinksSettings";
 
 import WebsiteAiSettings from "./WebsiteAiSettings";
 
@@ -596,6 +597,7 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* TAB 1: COMPANY & CONTACT INFORMATION */}
+      {activeTab === "company" && <SocialLinksSettings />}
       {activeTab === "company" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Main Edit Form (8 cols) */}

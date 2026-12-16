@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo, Suspense } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { fetchWithAuth, API_BASE } from "@/utils/api";
@@ -8,6 +8,7 @@ import { AccountClosureActions, type AccountClosure } from "./account-closure-ac
 import { VehicleApplicationReviews } from "./vehicle-application-reviews";
 import VoucherGiftForm from "./voucher-gift-form";
 import UserNotificationHistory from "./user-notification-history";
+import UserLoginHistory from "./user-login-history";
 import { useToast } from "@/context/ToastContext";
 import { getServerMediaUrl, normalizePersistedImagePath } from "@/utils/media";
 import { getVehicleCapabilities } from "@/utils/vehicleCapabilities";
@@ -17,7 +18,7 @@ import {
   MessageSquare, Send, Eye, ZoomIn, FileText, CheckCircle2, XCircle, Clock, ExternalLink, RefreshCw, Layers,
   Truck, Plus, Car, MapPin, Box, Upload, Info, Camera,
   TrendingUp, BarChart3, DollarSign, Receipt, Coins, CreditCard, Users, PackageCheck, Package,
-  ArrowUpRight, ArrowDownRight, Sparkles, Navigation, ArrowRight, PackageOpen, Wallet, Save, Gift, Ticket, Bell
+  ArrowUpRight, ArrowDownRight, Sparkles, Navigation, ArrowRight, PackageOpen, Wallet, Save, Gift, Ticket, Bell, History
 } from "lucide-react";
 // Interfaces
 interface VehicleItem {
@@ -469,6 +470,8 @@ function AdminUsersContent() {
   const [giftMode, setGiftMode] = useState<"money" | "voucher">("money");
   const [voucherGifting, setVoucherGifting] = useState(false);
   const [notificationHistoryUser, setNotificationHistoryUser] = useState<User | null>(null);
+  const [loginHistoryUser, setLoginHistoryUser] = useState<User | null>(null);
+  const closeLoginHistory = useCallback(() => setLoginHistoryUser(null), []);
   const [showChatModal, setShowChatModal] = useState(false);
 
   const [userOrderStatsMap, setUserOrderStatsMap] = useState<Record<string, UserOrderStat>>({});
@@ -1304,7 +1307,7 @@ function AdminUsersContent() {
   // Delete vehicle
   const handleDeleteVehicle = async (vehicleId: string) => {
     if (!currentUser) return;
-    if (!confirm("Bạn có chắc chắn muốn xóa phương tiện này khỏi danh sách của tài xế?")) return;
+    if (!confirm("Bạn có chắc chắn muốn xóa phương tiện này không?")) return;
 
     try {
       const url = `${API_BASE}/admin/users/${currentUser._id}/vehicles/${vehicleId}`;
@@ -2376,7 +2379,7 @@ function AdminUsersContent() {
                 )}
 
                 <div className="overflow-x-auto w-full max-w-full overscroll-x-contain touch-pan-x [-webkit-overflow-scrolling:touch]">
-                  <table className="w-full min-w-[1250px] text-left border-collapse">
+                  <table className="w-full min-w-[1100px] text-left border-collapse">
                     <thead>
                       <tr className="bg-slate-50/80 border-b border-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
                         <th className="py-4 px-4 w-12 text-center">
@@ -2391,14 +2394,12 @@ function AdminUsersContent() {
                             aria-label="Chọn tất cả trên trang này"
                           />
                         </th>
-                        <th className="py-4 px-6 whitespace-nowrap min-w-[200px]">Họ và Tên</th>
-                        <th className="py-4 px-6 whitespace-nowrap min-w-[160px]">Số điện thoại / Email</th>
+                        <th className="py-4 px-6 whitespace-nowrap min-w-[240px]">Họ tên / Liên hệ</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[150px]">Tặng</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[130px]">Vai trò</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[210px]">Đơn & Tiền Giao Dịch</th>
-                        <th className="py-4 px-6 whitespace-nowrap min-w-[140px]">Xác minh eKYC</th>
+                        <th className="py-4 px-6 whitespace-nowrap min-w-[180px]">eKYC / Trạng thái</th>
                         <th className="py-4 px-6 whitespace-nowrap min-w-[130px]">Ngày Tạo</th>
-                        <th className="py-4 px-6 text-center whitespace-nowrap min-w-[100px]">Trạng thái</th>
                         <th className="py-4 px-6 text-right whitespace-nowrap min-w-[180px]">Thao tác</th>
                       </tr>
                     </thead>
@@ -2427,7 +2428,7 @@ function AdminUsersContent() {
                               aria-label={`Chọn ${user.name || user.phone || "người dùng"}`}
                             />
                           </td>
-                          {/* Name */}
+                          {/* Name & contact */}
                           <td className="py-4.5 px-6 whitespace-nowrap">
                             <div className="flex items-center gap-3">
                               <div className="w-9 h-9 bg-primary-50 text-primary-600 rounded-full font-bold flex items-center justify-center text-xs shadow-inner overflow-hidden ring-1 ring-slate-100 flex-shrink-0">
@@ -2447,7 +2448,19 @@ function AdminUsersContent() {
                                   getUserInitials(user)
                                 )}
                               </div>
-                              <span className="font-bold text-slate-800">{user.name || "Người dùng TXEPRO"}</span>
+                              <div className="min-w-0 space-y-0.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenEditModal(user)}
+                                  disabled={Boolean(user.deletedAt)}
+                                  title="Chỉnh sửa thông tin"
+                                  className="block text-left font-bold text-slate-800 transition-colors hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:rounded disabled:cursor-not-allowed disabled:opacity-60"
+                                >
+                                  {user.name || "Người dùng TXEPRO"}
+                                </button>
+                                <p className="text-xs font-medium text-slate-600">{user.phone || "---"}</p>
+                                <p className="text-xs text-slate-400">{user.email || "---"}</p>
+                              </div>
                             </div>
                             <AccountClosureActions closure={user.accountClosure} complete={async (retentionSummary) => {
                               const res = await fetchWithAuth(`${API_BASE}/admin/users/${user._id}/account-deletion/complete`, {
@@ -2460,15 +2473,6 @@ function AdminUsersContent() {
                               await fetchUsers();
                             }} />
                           </td>
-                          
-                          {/* Phone / Email */}
-                          <td className="py-4.5 px-6 whitespace-nowrap">
-                            <div className="space-y-0.5">
-                              <p className="font-semibold text-slate-700">{user.phone || "---"}</p>
-                              <p className="text-xs text-slate-400">{user.email || "---"}</p>
-                            </div>
-                          </td>
-
                           <td className="py-4.5 px-6 whitespace-nowrap">
                             <button
                               type="button"
@@ -2564,25 +2568,55 @@ function AdminUsersContent() {
                             })()}
                           </td>
 
-                          {/* eKYC Verification Status Badge */}
+                          {/* eKYC & account status */}
                           <td className="py-4.5 px-6 whitespace-nowrap">
-                            <span className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border ${
-                              user.kycStatus === "verified"
-                                ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-                                : user.kycStatus === "pending" || user.kycStatus === "pending_review"
-                                  ? "text-amber-700 bg-amber-50 border-amber-200 animate-pulse"
-                                  : user.kycStatus === "rejected"
-                                    ? "text-red-700 bg-red-50 border-red-200"
-                                    : "text-slate-500 bg-slate-50 border-slate-200"
-                            }`}>
-                              {user.kycStatus === "verified"
-                                ? "Đã xác minh"
-                                : user.kycStatus === "pending" || user.kycStatus === "pending_review"
-                                  ? "Chờ duyệt"
-                                  : user.kycStatus === "rejected"
-                                    ? "Bị từ chối"
-                                    : "Chưa gửi"}
-                            </span>
+                            <div className="flex flex-col items-start gap-2.5">
+                              <span className={`px-2.5 py-1 rounded-xl text-[10px] font-bold border ${
+                                user.kycStatus === "verified"
+                                  ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                                  : user.kycStatus === "pending" || user.kycStatus === "pending_review"
+                                    ? "text-amber-700 bg-amber-50 border-amber-200 animate-pulse"
+                                    : user.kycStatus === "rejected"
+                                      ? "text-red-700 bg-red-50 border-red-200"
+                                      : "text-slate-500 bg-slate-50 border-slate-200"
+                              }`}>
+                                {user.kycStatus === "verified"
+                                  ? "Đã xác minh"
+                                  : user.kycStatus === "pending" || user.kycStatus === "pending_review"
+                                    ? "Chờ duyệt"
+                                    : user.kycStatus === "rejected"
+                                      ? "Bị từ chối"
+                                      : "Chưa gửi"}
+                              </span>
+                              <div className="flex items-center gap-2">
+                                {user.deletedAt ? (
+                                  <div className="space-y-1.5">
+                                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+                                      <Trash2 className="h-3.5 w-3.5" />
+                                      Đã xóa
+                                    </span>
+                                    <p className="text-[11px] text-slate-500">{formatDateTime(user.deletedAt)}</p>
+                                  </div>
+                                ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleStatus(user)}
+                                  disabled={Boolean(user.accountClosure?.state && user.accountClosure.state !== "deactivated")}
+                                  className={`transition-colors duration-200 outline-none focus:outline-none cursor-pointer ${
+                                    user.isActive ? "text-primary-500" : "text-slate-300"
+                                  }`}
+                                  title={user.isActive ? "Khóa tài khoản" : "Kích hoạt tài khoản"}
+                                >
+                                  {user.isActive ? (
+                                    <ToggleRight className="w-8 h-8" />
+                                  ) : (
+                                    <ToggleLeft className="w-8 h-8" />
+                                  )}
+                                </button>
+                                )}
+                                {!user.deletedAt && <span className="text-[11px] font-medium text-slate-500">{user.isActive ? "Hoạt động" : "Đã khóa"}</span>}
+                              </div>
+                            </div>
                           </td>
 
                           {/* Created At */}
@@ -2590,37 +2624,10 @@ function AdminUsersContent() {
                             {formatDateTime(user.createdAt)}
                           </td>
 
-                          {/* Status Switch Toggle */}
-                          <td className="py-4.5 px-6 text-center whitespace-nowrap">
-                            {user.deletedAt ? (
-                              <div className="space-y-1.5">
-                                <span className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 ring-1 ring-red-200">
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                  Đã xóa
-                                </span>
-                                <p className="text-[11px] text-slate-500">{formatDateTime(user.deletedAt)}</p>
-                              </div>
-                            ) : (
-                            <button
-                              onClick={() => handleToggleStatus(user)}
-                              disabled={Boolean(user.accountClosure?.state && user.accountClosure.state !== "deactivated")}
-                              className={`transition-colors duration-200 outline-none focus:outline-none cursor-pointer ${
-                                user.isActive ? "text-primary-500" : "text-slate-300"
-                              }`}
-                              title={user.isActive ? "Khóa tài khoản" : "Kích hoạt tài khoản"}
-                            >
-                              {user.isActive ? (
-                                <ToggleRight className="w-8 h-8" />
-                              ) : (
-                                <ToggleLeft className="w-8 h-8" />
-                              )}
-                            </button>
-                            )}
-                          </td>
-
                           {/* Actions */}
                           <td className="py-4.5 px-6 text-right whitespace-nowrap">
                             <div className="flex justify-end gap-2">
+                              <button type="button" onClick={() => setLoginHistoryUser(user)} title="Xem lịch sử đăng nhập và thiết bị" aria-label={`Lịch sử đăng nhập của ${user.name || user.phone || 'tài khoản'}`} className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-800"><History className="h-4 w-4" /></button>
                               <button type="button" onClick={() => setNotificationHistoryUser(user)} title="Xem toàn bộ lịch sử thông báo" className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600"><Bell className="h-4 w-4" /></button>
                               {/* View Orders & Financials */}
                               <button
@@ -2755,6 +2762,7 @@ function AdminUsersContent() {
         </div>
 
       {notificationHistoryUser && <UserNotificationHistory key={notificationHistoryUser._id} user={notificationHistoryUser} onClose={() => setNotificationHistoryUser(null)} />}
+      {loginHistoryUser && <UserLoginHistory key={loginHistoryUser._id} user={loginHistoryUser} onClose={closeLoginHistory} />}
 
       {/* --- ADD USER MODAL --- */}
       {showAddModal && (
