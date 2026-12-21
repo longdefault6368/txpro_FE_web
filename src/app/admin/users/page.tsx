@@ -13,7 +13,7 @@ import { useToast } from "@/context/ToastContext";
 import { getServerMediaUrl, normalizePersistedImagePath } from "@/utils/media";
 import { getVehicleCapabilities } from "@/utils/vehicleCapabilities";
 import { 
-  Search, UserPlus, Filter, Trash2, Edit3, ShieldAlert, Check, 
+  Search, UserPlus, Filter, Trash2, Edit3, ShieldAlert, ShieldCheck, Check,
   X, Lock, ToggleLeft, ToggleRight, RotateCcw, AlertTriangle, ChevronLeft, ChevronRight,
   MessageSquare, Send, Eye, ZoomIn, FileText, CheckCircle2, XCircle, Clock, ExternalLink, RefreshCw, Layers,
   Truck, Plus, Car, MapPin, Box, Upload, Info, Camera,
@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 // Interfaces
 interface VehicleItem {
+  hasInsurance?: boolean;
+  hasVat?: boolean;
   _id: string;
   driverId?: string;
   type: string;
@@ -559,6 +561,8 @@ function AdminUsersContent() {
   }, [isCargoDropdownOpen]);
 
   const [vehicleForm, setVehicleForm] = useState({
+    hasInsurance: false,
+    hasVat: false,
     plateNumber: "",
     type: "Xe tải thùng bạt",
     vehicleTypeParent: "Xe tải",
@@ -1032,6 +1036,8 @@ function AdminUsersContent() {
     const initialCargo = ["Hàng thực phẩm / nông sản"];
     setSelectedCargoTypes(initialCargo);
     setVehicleForm({
+      hasInsurance: false,
+      hasVat: false,
       plateNumber: "",
       type: "Xe tải thùng bạt",
       vehicleTypeParent: "Xe tải",
@@ -1118,6 +1124,8 @@ function AdminUsersContent() {
     const parsedImages = parseVehicleImageGroups(veh.licenseImages || []);
 
     setVehicleForm({
+      hasInsurance: veh.hasInsurance === true,
+      hasVat: veh.hasVat === true,
       plateNumber: veh.plateNumber || "",
       type: veh.type || resolvedChild || resolvedParent,
       vehicleTypeParent: resolvedParent,
@@ -1255,6 +1263,8 @@ function AdminUsersContent() {
       .map(normalizePersistedImagePath);
 
     const payload = {
+      hasInsurance: vehicleForm.hasInsurance,
+      hasVat: vehicleForm.hasVat,
       plateNumber: vehicleForm.plateNumber.trim().toUpperCase(),
       type: vehicleForm.vehicleTypeChild || vehicleForm.vehicleTypeParent || vehicleForm.type,
       vehicleTypeParent: vehicleForm.vehicleTypeParent || null,
@@ -3264,6 +3274,25 @@ function AdminUsersContent() {
                                 </div>
                               </div>
 
+                              <div className="flex flex-wrap gap-2 text-xs">
+                                <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium ${
+                                  veh.hasInsurance === true
+                                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                    : "border-slate-200 bg-slate-50 text-slate-600"
+                                }`}>
+                                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                                  Bảo hiểm: {veh.hasInsurance === true ? "Có" : "Không"}
+                                </span>
+                                <span className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium ${
+                                  veh.hasVat === true
+                                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                    : "border-slate-200 bg-slate-50 text-slate-600"
+                                }`}>
+                                  <Receipt className="h-3.5 w-3.5" aria-hidden="true" />
+                                  VAT: {veh.hasVat === true ? "Có" : "Không"}
+                                </span>
+                              </div>
+
                               {veh.documentPolicy && <div className="mb-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
                                 <strong>{veh.documentPolicy.decision === "approved" ? "Hồ sơ đã được duyệt" : veh.documentPolicy.decision === "blocked" ? "Chưa đủ điều kiện hoạt động: cần biển vàng" : "Hồ sơ chờ quản trị viên kiểm tra"}</strong>
                                 <p>{({ construction_image_uploaded: "Đã tải ảnh xe công trình (nhóm 2)", registration_unclear: "Cà vẹt chưa rõ, cần chụp lại", registration_plate_mismatch: "Biển số cà vẹt không khớp hồ sơ", vehicle_photo_unclear: "Chưa đọc được biển số trên ảnh xe", vehicle_plate_mismatch: "Biển số trên ảnh xe không khớp cà vẹt", vehicle_type_unclear_or_mismatch: "Ảnh chưa rõ hoặc không khớp loại phương tiện đã chọn", registration_photos_matched: "Biển số ảnh xe và cà vẹt khớp (nhóm 1)", commercial_registration_matched: "Cà vẹt có V và biển số khớp (nhóm 3)", registration_non_commercial: "Cà vẹt có T, cần cập nhật hồ sơ biển vàng", commercial_marker_required: "Cà vẹt đọc rõ nhưng không có V", registration_marker_unclear: "Chưa đọc chắc chắn V, cần kiểm tra", vehicle_group_unconfigured: "Loại xe chưa được xếp nhóm kiểm duyệt", required_images_missing: "Thiếu ảnh bắt buộc", construction_requires_admin: "Xe công trình cần kiểm tra đúng nhóm phương tiện", ai_unavailable: "AI chưa sẵn sàng, cần kiểm tra thủ công", ai_daily_limit: "Đã đạt giới hạn phân tích hôm nay", ai_provider_error: "Dịch vụ AI chưa phản hồi", registration_unclear_or_mismatch: "Cà vẹt chưa rõ hoặc biển số không khớp", vehicle_photo_unclear_or_mismatch: "Ảnh xe chưa rõ hoặc biển số không khớp", plate_color_unclear: "Chưa xác định được màu biển", vehicle_group_mismatch: "Nhóm xe không khớp ảnh", yellow_plate_required: "Cần cập nhật ảnh biển vàng phù hợp", yellow_plate_registration_matched: "Biển vàng và cà vẹt khớp", motorcycle_registration_matched: "Cà vẹt xe máy khớp", admin_approved: "Quản trị viên đã duyệt" } as Record<string, string>)[veh.documentPolicy.reason || ""] || "Cần kiểm tra ảnh hồ sơ"}</p>
@@ -3751,6 +3780,29 @@ function AdminUsersContent() {
                       className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-primary-500 bg-white"
                     />
                   </div>
+
+                  {([
+                    ["hasInsurance", "Bảo hiểm phương tiện"],
+                    ["hasVat", "Có VAT"],
+                  ] as const).map(([field, label]) => (
+                    <div key={field}>
+                      <label htmlFor={`vehicle-${field}`} className="text-xs font-bold text-slate-600 pl-1 block mb-1">
+                        {label}
+                      </label>
+                      <select
+                        id={`vehicle-${field}`}
+                        value={vehicleForm[field] ? "yes" : "no"}
+                        onChange={(e) => setVehicleForm((prev) => ({
+                          ...prev,
+                          [field]: e.target.value === "yes",
+                        }))}
+                        className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-primary-500 bg-white font-medium cursor-pointer"
+                      >
+                        <option value="no">Không</option>
+                        <option value="yes">Có</option>
+                      </select>
+                    </div>
+                  ))}
 
                   {/* Trạng thái hoạt động */}
                   <div>
