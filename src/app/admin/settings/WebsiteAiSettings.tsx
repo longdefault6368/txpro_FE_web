@@ -88,7 +88,7 @@ export default function WebsiteAiSettings() {
         <label className="text-sm">Giới hạn lượt/ngày (UTC)<input required type="number" min={1} max={10000} className={field} value={config.dailyLimit} disabled={busy} onChange={e => setConfig({ ...config, dailyLimit: Number(e.target.value) })} /></label>
       </div>
       {config.provider !== "vertex" && <label className="block text-sm">API key {providerLabel} — {config.hasApiKey ? "đã cấu hình; để trống để giữ nguyên" : "chưa cấu hình"}<input type="password" autoComplete="new-password" maxLength={512} className={field} value={apiKey} disabled={busy || !config.encryptionConfigured} onChange={e => setApiKey(e.target.value)} /></label>}
-      <p className="text-xs text-slate-500">Lưu trước khi kiểm tra. Thử chat dùng câu ngắn; thử ảnh dùng ảnh mẫu kỹ thuật, không gửi giấy tờ người dùng. Lượt thử có thể tính phí và tính vào giới hạn tương ứng. Kiểm tra kết nối ảnh chưa xác nhận độ chính xác đọc cà vẹt. Không tự chuyển nhà cung cấp khi có lỗi.</p>
+      <p className="text-xs text-slate-500">Lưu trước khi kiểm tra. Thử ảnh sẽ đọc và đối chiếu hai mã mẫu cùng ký hiệu V. Lượt thử có thể tính phí và tính vào giới hạn tương ứng. Cần thử thêm hồ sơ thực tế để đánh giá độ chính xác đọc cà vẹt.</p>
       <div className="flex flex-wrap gap-2">
         <button disabled={busy} className="rounded-xl bg-primary-600 px-5 py-2.5 font-semibold text-white disabled:opacity-50">{busy ? "Đang xử lý…" : "Lưu cấu hình AI"}</button>
         <button type="button" disabled={testDisabled} onClick={() => void submit("chat")} className="rounded-xl border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 disabled:opacity-50">Kiểm tra chat</button>

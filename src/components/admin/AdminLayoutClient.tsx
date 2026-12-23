@@ -29,6 +29,7 @@ import {
   Newspaper,
   Briefcase,
   Megaphone,
+  Gift,
   CalendarClock,
   type LucideIcon,
 } from "lucide-react";
@@ -90,6 +91,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/contacts", icon: Mail, label: "Liên Hệ Website", roles: ["super_admin", "operations", "cskh"] },
   { href: "/admin/tuyen-dung", icon: Briefcase, label: "Tuyển dụng", roles: ["super_admin", "operations", "cskh"] },
   { href: "/admin/email-marketing", icon: Megaphone, label: "Email marketing", roles: ["super_admin", "operations", "cskh"] },
+  { href: "/admin/spin-rewards", icon: Gift, label: "Vòng Quay May Mắn", roles: ["super_admin"] },
   { href: "/admin/news", icon: Newspaper, label: "Tin Tức & Ưu Đãi", roles: ["super_admin", "operations"] },
   { href: "/admin/logs", icon: TerminalSquare, label: "Log hệ thống", roles: ["super_admin"] },
   { href: "/admin/settings", icon: Settings, label: "Cài Đặt", roles: ["super_admin"] },

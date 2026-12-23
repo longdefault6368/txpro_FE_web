@@ -7,6 +7,7 @@ import { fetchWithAuth, API_BASE } from "@/utils/api";
 import { AccountClosureActions, type AccountClosure } from "./account-closure-actions";
 import { VehicleApplicationReviews } from "./vehicle-application-reviews";
 import VoucherGiftForm from "./voucher-gift-form";
+import SpinGiftForm from "./spin-gift-form";
 import UserNotificationHistory from "./user-notification-history";
 import UserLoginHistory from "./user-login-history";
 import { useToast } from "@/context/ToastContext";
@@ -469,7 +470,7 @@ function AdminUsersContent() {
   const [walletGiftReason, setWalletGiftReason] = useState("Admin tặng tiền hỗ trợ");
   const [walletGifting, setWalletGifting] = useState(false);
   const walletGiftingRef = useRef(false);
-  const [giftMode, setGiftMode] = useState<"money" | "voucher">("money");
+  const [giftMode, setGiftMode] = useState<"money" | "voucher" | "spin">("money");
   const [voucherGifting, setVoucherGifting] = useState(false);
   const [notificationHistoryUser, setNotificationHistoryUser] = useState<User | null>(null);
   const [loginHistoryUser, setLoginHistoryUser] = useState<User | null>(null);
@@ -2489,14 +2490,14 @@ function AdminUsersContent() {
                               onClick={() => openWalletGiftModal(user)}
                               disabled={Boolean(user.deletedAt)}
                               className="group text-left p-2 -m-2 rounded-xl hover:bg-emerald-50 transition-all cursor-pointer block disabled:cursor-not-allowed disabled:opacity-50"
-                              title="Tặng tiền hoặc voucher cho người dùng"
+                              title="Tặng tiền, voucher hoặc lượt quay cho người dùng"
                             >
                               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
                                 <Wallet className="w-3.5 h-3.5" />
                                 {formatCurrency(user.wallet?.mainBalance ?? 0, true)}
                               </span>
                               <p className="mt-1 text-[10px] font-semibold text-emerald-600/80 group-hover:text-emerald-700">
-                                <span className="inline-flex items-center gap-1"><Gift className="h-3 w-3" />Tặng tiền / voucher</span>
+                                <span className="inline-flex items-center gap-1"><Gift className="h-3 w-3" />Tặng ưu đãi</span>
                               </p>
                             </button>
                           </td>
@@ -4562,11 +4563,11 @@ function AdminUsersContent() {
               {walletGiftUser.role === "tai-xe" ? " · Tài xế" : walletGiftUser.role === "chu-hang" ? " · Chủ hàng" : ""}
             </p>
             <div className="mb-5 flex gap-1 rounded-xl bg-slate-100 p-1" aria-label="Loại quà tặng">
-              {([ ["money", "Tặng tiền", Wallet], ["voucher", "Tặng voucher", Ticket] ] as const).map(([mode, label, Icon]) => (
+              {([ ["money", "Tiền", Wallet], ["voucher", "Voucher", Ticket], ["spin", "Lượt quay", Gift] ] as const).map(([mode, label, Icon]) => (
                 <button key={mode} type="button" aria-pressed={giftMode === mode} disabled={walletGifting || voucherGifting} onClick={() => setGiftMode(mode)} className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-colors disabled:opacity-60 ${giftMode === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}><Icon className="h-4 w-4" />{label}</button>
               ))}
             </div>
-            {giftMode === "voucher" ? <VoucherGiftForm key={walletGiftUser._id} user={walletGiftUser} onBusyChange={setVoucherGifting} onDone={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} onCancel={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} /> : <>
+            {giftMode === "spin" ? <SpinGiftForm key={walletGiftUser._id} user={walletGiftUser} onBusyChange={setVoucherGifting} onDone={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} onCancel={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} /> : giftMode === "voucher" ? <VoucherGiftForm key={walletGiftUser._id} user={walletGiftUser} onBusyChange={setVoucherGifting} onDone={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} onCancel={() => { setShowWalletGiftModal(false); setWalletGiftUser(null); }} /> : <>
             <div className="mb-5 rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
                 Số dư hiện tại
