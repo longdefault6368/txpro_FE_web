@@ -38,6 +38,7 @@ export function VehicleApplicationReviews({ userId, onApproved }: { userId: stri
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
+  const [rejectionReason, setRejectionReason] = useState("");
   const [confirmation, setConfirmation] = useState<{ id: string; action: "approve" | "reject" } | null>(null);
   async function load() {
     try {
@@ -62,11 +63,13 @@ export function VehicleApplicationReviews({ userId, onApproved }: { userId: stri
     try {
       const approve = confirmation.action === "approve";
       const response = await fetchWithAuth(`${API_BASE}/admin/users/${userId}/vehicle-applications/${confirmation.id}${approve ? "/approve" : ""}`,
-        { method: approve ? "POST" : "DELETE" });
+        { method: approve ? "POST" : "DELETE",
+          headers: { "Content-Type": "application/json" },
+          ...(approve ? {} : { body: JSON.stringify({ reason: rejectionReason.trim() }) }) });
       const body = await response.json();
       if (!response.ok) throw new Error(body.message || "Chưa xử lý được hồ sơ");
       toast.success(approve ? "Đã duyệt phương tiện" : "Đã loại hồ sơ chờ kiểm tra");
-      setConfirmation(null); setLoading(true); await load(); if (approve) onApproved();
+      setConfirmation(null); setRejectionReason(""); setLoading(true); await load(); if (approve) onApproved();
     } catch (e) { toast.error(e instanceof Error ? e.message : "Chưa xử lý được hồ sơ"); }
     finally { setBusy(null); }
   }
@@ -90,10 +93,11 @@ export function VehicleApplicationReviews({ userId, onApproved }: { userId: stri
       </a>)}</div>
       {confirmation?.id === a._id ? <div className="space-y-2 rounded-lg bg-slate-50 p-3">
         <p className="text-xs text-slate-800">{confirmation.action === "approve" ? "Xác nhận thông tin và ảnh hồ sơ hợp lệ để duyệt phương tiện?" : "Loại hồ sơ này? Phương tiện đã duyệt trước đó được giữ nguyên."}</p>
+        {confirmation.action === "reject" && <textarea aria-label="Lý do yêu cầu cập nhật" maxLength={500} value={rejectionReason} onChange={e => setRejectionReason(e.target.value)} placeholder="Lý do gửi cho tài xế (không bắt buộc)" className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm text-slate-900" />}
         <div className="flex gap-2"><button type="button" disabled={!!busy} onClick={() => void review()} className="rounded-lg bg-primary-600 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50">{busy ? "Đang xử lý..." : "Xác nhận"}</button>
           <button type="button" disabled={!!busy} onClick={() => setConfirmation(null)} className="px-3 py-2 text-xs text-slate-700">Quay lại</button></div>
       </div> : <div className="flex gap-2"><button type="button" disabled={!!busy} onClick={() => setConfirmation({ id: a._id, action: "approve" })} className="inline-flex items-center gap-1 rounded-lg bg-primary-600 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"><Check className="h-3.5 w-3.5" />Duyệt phương tiện</button>
-        <button type="button" disabled={!!busy} onClick={() => setConfirmation({ id: a._id, action: "reject" })} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 disabled:opacity-50"><X className="h-3.5 w-3.5" />Loại hồ sơ</button></div>}
+        <button type="button" disabled={!!busy} onClick={() => { setRejectionReason(""); setConfirmation({ id: a._id, action: "reject" }); }} className="inline-flex items-center gap-1 rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 disabled:opacity-50"><X className="h-3.5 w-3.5" />Loại hồ sơ</button></div>}
     </article>)}
   </section>;
 }

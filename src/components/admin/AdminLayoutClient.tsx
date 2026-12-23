@@ -19,6 +19,7 @@ import {
   Circle,
   TerminalSquare,
   Bell,
+  Truck,
   UserPlus,
   AlertTriangle,
   MessageCircle,
@@ -618,6 +619,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                                 className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${
                                   notif.type === "order_cancelled"
                                     ? "bg-red-50 text-red-500"
+                                    : notif.type === "vehicle_review"
+                                    ? "bg-sky-50 text-sky-600"
                                     : notif.type === "kyc_pending"
                                     ? "bg-amber-50 text-amber-600"
                                     : notif.type === "support_ticket"
@@ -629,6 +632,8 @@ export default function AdminLayoutClient({ children }: { children: React.ReactN
                               >
                                 {notif.type === "order_cancelled" ? (
                                   <AlertTriangle className="w-4 h-4" />
+                                ) : notif.type === "vehicle_review" ? (
+                                  <Truck className="w-4 h-4" />
                                 ) : notif.type === "kyc_pending" ? (
                                   <ShieldAlert className="w-4 h-4" />
                                 ) : notif.type === "support_ticket" ? (

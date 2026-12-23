@@ -171,7 +171,7 @@ export function resolveAdminNotificationLink(notif: AdminNotificationLike): stri
 
   if (targetLink) return targetLink;
 
-  if (type === "user_registered" || type === "kyc_pending") return "/admin/users";
+  if (type === "user_registered" || type === "kyc_pending" || type === "vehicle_review") return "/admin/users";
   if (type === "order_cancelled" || type.startsWith("order_")) return "/admin/orders";
   if (type.includes("incident") || type.includes("dispute")) return "/admin/incidents";
   if (type.includes("contact")) return "/admin/contacts";
@@ -188,7 +188,7 @@ export function resolveAdminNotificationRequiredPath(
   notif: AdminNotificationLike
 ): string | null {
   const type = (notif.type || "").trim().toLowerCase();
-  if (type === "user_registered" || type === "kyc_pending") return "/admin/users";
+  if (type === "user_registered" || type === "kyc_pending" || type === "vehicle_review") return "/admin/users";
   if (type === "order_cancelled" || type.startsWith("order_")) return "/admin/orders";
   if (
     type === "support_ticket" ||

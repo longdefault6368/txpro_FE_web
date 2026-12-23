@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -27,6 +27,7 @@ import {
   ShieldAlert,
   SlidersHorizontal,
   Trash2,
+  Truck,
   UserCheck,
   UserPlus,
   Users,
@@ -42,7 +43,7 @@ import {
   resolveAdminNotificationLink,
 } from "@/utils/admin-access";
 
-type NotificationCategory = "all" | "users" | "kyc" | "orders" | "support" | "system";
+type NotificationCategory = "all" | "users" | "kyc" | "vehicles" | "orders" | "support" | "system";
 
 type SortField = "createdAt" | "title" | "read" | "type";
 type SortOrder = "asc" | "desc";
@@ -89,6 +90,13 @@ const formatRelativeTime = (dateStr: string) => {
 
 const getTypeConfig = (type: string) => {
   switch (type) {
+    case "vehicle_review":
+      return {
+        label: "Hồ sơ phương tiện",
+        icon: Truck,
+        badgeClass: "bg-sky-50 text-sky-700 border-sky-200/80",
+        iconClass: "bg-sky-100 text-sky-600",
+      };
     case "user_registered":
       return {
         label: "Thành viên mới",
@@ -144,6 +152,7 @@ export default function AdminNotificationsPage() {
   });
   const [loading, setLoading] = useState(true);
   const [isOffline, setIsOffline] = useState(false);
+  const fetching = useRef(false);
 
   // Filters
   const [search, setSearch] = useState("");
@@ -184,20 +193,23 @@ export default function AdminNotificationsPage() {
   );
 
   const effectiveCategory: NotificationCategory = useMemo(() => {
-    if ((category === "users" || category === "kyc") && !canViewUsers) return "all";
+    if ((category === "users" || category === "kyc" || category === "vehicles") && !canViewUsers) return "all";
     if (category === "orders" && !canViewOrders) return "all";
     if (category === "support" && !canViewSupport) return "all";
     return category;
   }, [category, canViewUsers, canViewOrders, canViewSupport]);
 
-  const fetchNotifications = async () => {
-    setLoading(true);
+  const fetchNotifications = useCallback(async (quiet = false) => {
+    if (fetching.current) return;
+    fetching.current = true;
+    if (!quiet) setLoading(true);
     const access = readCurrentAdminAccessFromStorage();
     setAdminAccess(access);
     if (!canAccessAdminPath("/admin/notifications", access.adminRole, access.permissions)) {
       setNotifications([]);
       setIsOffline(false);
       setLoading(false);
+      fetching.current = false;
       return;
     }
     try {
@@ -213,17 +225,18 @@ export default function AdminNotificationsPage() {
           setIsOffline(false);
         }
       } else {
-        setNotifications([]);
+        if (!quiet) setNotifications([]);
         setIsOffline(true);
       }
     } catch (e) {
       console.warn("Failed to fetch admin notifications feed, using fallback", e);
-      setNotifications([]);
+      if (!quiet) setNotifications([]);
       setIsOffline(true);
     } finally {
       setLoading(false);
+      fetching.current = false;
     }
-  };
+  }, []);
 
   useEffect(() => {
     void fetchNotifications();
@@ -232,11 +245,18 @@ export default function AdminNotificationsPage() {
     };
     window.addEventListener("storage", syncAccess);
     window.addEventListener("txpro-admin-session-updated", syncAccess);
+    const refresh = () => {
+      if (document.visibilityState === "visible") void fetchNotifications(true);
+    };
+    const timer = window.setInterval(refresh, 30000);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
       window.removeEventListener("storage", syncAccess);
       window.removeEventListener("txpro-admin-session-updated", syncAccess);
     };
-  }, []);
+  }, [fetchNotifications]);
 
   const applyDatePreset = (preset: string) => {
     setDatePreset(preset);
@@ -386,6 +406,7 @@ export default function AdminNotificationsPage() {
       // Category filter
       if (effectiveCategory === "users" && item.type !== "user_registered") return false;
       if (effectiveCategory === "kyc" && item.type !== "kyc_pending") return false;
+      if (effectiveCategory === "vehicles" && item.type !== "vehicle_review") return false;
       if (effectiveCategory === "orders" && item.type !== "order_cancelled") return false;
       if (effectiveCategory === "support" && item.type !== "support_ticket" && item.type !== "chat") return false;
       if (effectiveCategory === "system" && item.type !== "system") return false;
@@ -453,6 +474,7 @@ export default function AdminNotificationsPage() {
       unread: scopedNotifications.filter((n) => !n.read).length,
       users: scopedNotifications.filter((n) => n.type === "user_registered").length,
       kyc: scopedNotifications.filter((n) => n.type === "kyc_pending").length,
+      vehicles: scopedNotifications.filter((n) => n.type === "vehicle_review").length,
       orders: scopedNotifications.filter((n) => n.type === "order_cancelled").length,
       support: scopedNotifications.filter((n) => n.type === "support_ticket" || n.type === "chat").length,
     };
@@ -503,7 +525,7 @@ export default function AdminNotificationsPage() {
         </div>
         <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <button
-            onClick={fetchNotifications}
+            onClick={() => void fetchNotifications()}
             disabled={loading}
             className="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold rounded-xl transition-all flex items-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
             title="Làm mới dữ liệu"
@@ -523,7 +545,7 @@ export default function AdminNotificationsPage() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
         <div
           onClick={() => { setCategory("all"); setCurrentPage(1); }}
           className={`bg-white rounded-2xl border p-4 shadow-sm cursor-pointer transition-all hover:border-primary-400 ${
@@ -563,6 +585,17 @@ export default function AdminNotificationsPage() {
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Chờ duyệt eKYC</p>
             <p className="text-2xl font-bold text-amber-500 mt-1">{stats.kyc}</p>
           </div>
+        )}
+        {canViewUsers && (
+          <button type="button"
+            onClick={() => { setCategory("vehicles"); setCurrentPage(1); }}
+            className={`rounded-2xl border bg-white p-4 text-left shadow-sm transition-all hover:border-sky-400 ${
+              effectiveCategory === "vehicles" ? "border-sky-500 ring-2 ring-sky-500/10" : "border-slate-200/60"
+            }`}
+          >
+            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hồ sơ phương tiện</p>
+            <p className="mt-1 text-2xl font-bold text-sky-600">{stats.vehicles}</p>
+          </button>
         )}
         {canViewOrders && (
           <div
@@ -620,6 +653,7 @@ export default function AdminNotificationsPage() {
               <option value="all">Tất cả phân loại</option>
               {canViewUsers && <option value="users">Thành viên mới</option>}
               {canViewUsers && <option value="kyc">Chờ duyệt eKYC</option>}
+              {canViewUsers && <option value="vehicles">Hồ sơ phương tiện</option>}
               {canViewOrders && <option value="orders">Đơn hàng bị hủy</option>}
               {canViewSupport && <option value="support">Hỗ trợ & Chat</option>}
               <option value="system">Hệ thống</option>
