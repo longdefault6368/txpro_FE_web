@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ChevronDown, LayoutGrid, MapPinned, Search, Truck, UserCheck } from "lucide-react";
+import { BookOpen, Newspaper, ChevronDown, LayoutGrid, MapPinned, Search, Truck, UserCheck } from "lucide-react";
 import styles from "./ServicesDropdown.module.css";
 
-type IconKind = "search" | "truck" | "grid" | "route" | "driver";
+type IconKind = "search" | "truck" | "grid" | "route" | "driver" | "news" | "guide";
 type Item = { href: string; label: string; description: string; icon?: IconKind };
 
 const ICONS = {
+  news: Newspaper,
+  guide: BookOpen,
   search: Search,
   truck: Truck,
   grid: LayoutGrid,

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import AppGuide from "@/components/help/AppGuide";
 import InfoPageClient from "@/components/info/InfoPageClient";
 import { INFO_PAGES, isInfoPageSlug } from "@/lib/info-pages";
 import { siteOrigin } from "@/lib/news-seo";
@@ -30,7 +31,7 @@ export default async function InfoPage({ params }: { params: Promise<{ slug: str
       {aboutData && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataScript(aboutData) }} />
       )}
-      <InfoPageClient slug={slug} />
+      {slug === "huong-dan-chu-hang" ? <AppGuide role="chu-hang" /> : slug === "huong-dan-tai-xe" ? <AppGuide role="tai-xe" /> : <InfoPageClient slug={slug} />}
     </>
   );
 }

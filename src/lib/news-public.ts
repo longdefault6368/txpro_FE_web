@@ -33,6 +33,7 @@ export function normalizeNews(value: unknown): NewsArticle | null {
 export function resolveSafeNewsImage(value: string): string | null {
   const src = value.trim();
   if (!src) return null;
+  if (/^\/huong-dan-txepro\/[a-z0-9-]+\.png$/i.test(src)) return src;
   if (/^\/images\/(?:news|home|vehicles)\/[\w.-]+\.(?:png|jpg|jpeg|webp)$/i.test(src) || src === "/splash1.png") return src;
   if (/^\/?(?:uploads|marketing)\//.test(src) && !src.includes("..")) {
     return API_BASE_URL + "/" + src.replace(/^\/+/, "");

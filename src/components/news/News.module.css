@@ -88,6 +88,15 @@
 .articleCover .cover{aspect-ratio:2.2;border-radius:22px}
 .articleCover figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 .articleLayout{display:grid;grid-template-columns:minmax(0,760px) minmax(200px,1fr);gap:55px;align-items:start}
+.editableGuide .articleLayout{grid-template-columns:270px minmax(0,1fr);gap:36px}
+.editableGuide .aside{grid-column:1;grid-row:1;max-height:calc(100dvh - 132px);overflow-y:auto;scrollbar-width:thin}
+.editableGuide .body{grid-column:2;grid-row:1;min-width:0}
+:global(html):has(.editableGuide),:global(body):has(.editableGuide){overflow-x:clip;overflow-y:visible}
+.editableGuide .cmsFigure{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin:20px 6px;padding:16px 10px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:18px}
+.editableGuide .cmsFigure .cover{aspect-ratio:auto;height:450px;border:0;background:transparent}
+.editableGuide .cmsFigure .cover img{object-fit:contain;transform:none}
+@media(max-width:900px){.editableGuide .articleLayout{grid-template-columns:220px minmax(0,1fr);gap:22px}.editableGuide .aside{position:sticky;grid-row:1}.editableGuide .cmsFigure{width:100%;margin:18px 0}}
+@media(max-width:700px){.editableGuide .articleLayout{display:flex;flex-direction:column}.editableGuide .aside{position:static;width:100%;max-height:300px}.editableGuide .body{width:100%}}
 .body{font-size:17px;line-height:1.9;color:#40576d;overflow-wrap:anywhere}
 .body>p,.cmsBody p{white-space:pre-line;margin-bottom:22px}
 .body>h2,.cmsBody h2{font-size:27px;line-height:1.4;font-weight:700;color:var(--navy);letter-spacing:-.025em;margin:36px 0 16px;scroll-margin-top:105px}

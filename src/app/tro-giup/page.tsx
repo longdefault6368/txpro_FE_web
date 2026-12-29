@@ -30,6 +30,9 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataScript(faq) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataScript(breadcrumb) }} />
       <Header />
+      <div className="mx-auto max-w-6xl px-5 pt-6">
+        <a href="/huong-dan" className="inline-block rounded-xl bg-blue-700 px-5 py-3 font-bold text-white hover:bg-blue-800">Xem hướng dẫn ứng dụng bằng hình ảnh và tải PDF →</a>
+      </div>
       <HelpCenter />
       <Footer />
     </>

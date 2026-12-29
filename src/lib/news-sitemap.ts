@@ -6,6 +6,7 @@ import { ROUTE_SLUGS } from "./routes-data";
 import { SERVICE_SLUGS } from "./services-data";
 
 const PUBLIC_PAGES = [
+  "/huong-dan",
   "/tai-ung-dung",
   "/",
   "/dich-vu",

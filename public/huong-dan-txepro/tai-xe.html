@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Hướng dẫn Tài xế TXePro từ đăng xe trống, nhận đơn đến hoàn thành chuyến bằng ảnh chụp thực tế trên iPhone.">
+  <title>TXePro — Cẩm nang Tài xế</title>
+  <style>
+:root{--navy:#081f47;--blue:#1769ed;--ink:#142a48;--muted:#5b6b80;--line:#dce4ef;--paper:#f4f7fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Avenir Next",Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ffa820;outline-offset:5px}button:disabled{cursor:default;opacity:.4}
+.topbar{height:78px;padding:0 max(24px,calc((100vw - 1240px)/2));background:white;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--navy)}.brand span{color:var(--blue)}.nav{display:flex;gap:26px;font-size:14px;font-weight:650}.nav .download{color:var(--blue)}
+.hero{background:var(--navy);color:white;overflow:hidden;position:relative}.hero-inner{max-width:1240px;margin:auto;padding:74px 32px 64px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:70px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:750;color:#8fbaff}.hero h1{font-size:clamp(42px,5.2vw,68px);line-height:1.1;letter-spacing:-2.6px;font-weight:750;margin:18px 0 24px}.hero h1 span{color:#8fbaff}.hero p{color:#c0cee5;max-width:500px;font-size:17px}.primary{display:inline-flex;align-items:center;gap:24px;margin-top:14px;background:#fff;border-radius:9px;color:var(--navy);padding:13px 21px;font-weight:750;font-size:15px}.hero-visual{position:relative;height:386px;display:flex;align-items:flex-start;justify-content:center;gap:20px;overflow:hidden;border-radius:28px;background:linear-gradient(140deg,#163c74,#0c2a56);padding:26px 22px 0}.hero-visual img{width:43%;border:5px solid #09172c;border-radius:25px;box-shadow:0 18px 35px #0005}.hero-visual img+img{margin-top:65px}.hero-caption{max-width:1240px;margin:auto;padding:0 32px 24px;color:#aabedc;font-size:12px}
+.layout{max-width:1240px;margin:auto;padding:52px 32px 80px;display:grid;grid-template-columns:216px minmax(0,1fr);gap:46px;align-items:start}.sidebar{position:sticky;top:24px;font-size:13px}.sidebar p{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--muted);margin:0 0 15px}.sidebar a{display:flex;gap:12px;padding:8px 0;color:var(--muted);line-height:1.45}.sidebar a span{font-size:11px;min-width:19px;padding-top:2px;opacity:.7}.sidebar a.active{color:var(--blue);font-weight:750}.progress{height:3px;background:#dde6f1;margin:24px 0 12px}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}.progress-label{color:var(--muted);font-size:12px}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px;gap:16px}.section-title h2{font-size:28px;letter-spacing:-.9px;line-height:1.2;margin:0 0 8px}.section-title p{margin:0;color:var(--muted);font-size:14px}.section-title>span{font-size:12px;color:var(--muted);white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:24px}.screenshot{display:block;border:0;width:100%;background:#e8eef8;padding:26px 24px 0;position:relative;height:465px;overflow:hidden}.screenshot img{height:100%;max-width:100%;object-fit:contain;object-position:bottom;display:block;margin:auto;border:5px solid #152139;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 12px 24px #162d4920}.screenshot::after{content:"Xem ảnh đầy đủ ↗";position:absolute;right:12px;bottom:12px;background:#fffefb;color:#18375c;border:1px solid #c8d5e6;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:650}.card-copy{padding:23px 24px 26px}.step-number{font-size:11px;font-weight:850;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}.card h3{font-size:20px;line-height:1.35;letter-spacing:-.4px;margin:8px 0 12px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.75}.card:target{outline:2px solid var(--blue);outline-offset:4px}
+.finish{margin-top:32px;border:1px solid #cdddf5;background:#eaf1fd;border-radius:16px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.finish h2{font-size:21px;line-height:1.4;margin:0 0 5px}.finish p{font-size:14px;color:var(--muted);margin:0}.finish a{white-space:nowrap;color:var(--blue);font-size:14px;font-weight:750}footer{border-top:1px solid var(--line);background:#fff;padding:24px 32px;color:var(--muted);font-size:12px;text-align:center}
+dialog{padding:0;border:0;background:#07152c;color:white;width:min(950px,96vw);max-height:94dvh;border-radius:16px}dialog::backdrop{background:#021024dc;backdrop-filter:blur(5px)}.modal-top{display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-bottom:1px solid #29405f;gap:18px}.modal-top p{margin:0;font-size:14px}.close{border:1px solid #50627a;border-radius:8px;background:transparent;color:white;width:38px;height:38px;font-size:23px}.modal-image{display:flex;justify-content:center;padding:18px;height:66dvh}.modal-image img{max-height:100%;max-width:100%;object-fit:contain}.modal-bottom{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 20px;gap:12px}.modal-bottom button{border:1px solid #50627a;background:#16355d;color:white;padding:9px 15px;border-radius:8px;font-size:13px}.modal-bottom span{font-size:12px;color:#bfd1e8}
+@media(min-width:1400px){.screenshot{height:495px}}
+@media(max-width:950px){.layout{grid-template-columns:1fr;padding:32px 24px 60px}.sidebar{position:static}.sidebar nav{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 10px}.sidebar a{min-width:max-content;background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 12px;max-width:210px}.sidebar p,.progress,.progress-label{display:none}.hero-inner{gap:30px;padding:50px 24px}.hero h1{letter-spacing:-1.6px}.hero-visual{height:320px;padding:24px 12px 0;gap:8px}.hero-caption{padding-left:24px}.nav{gap:16px}.screenshot{height:450px}}
+@media(max-width:600px){.topbar{height:66px;padding:0 20px}.brand{font-size:22px}.nav{font-size:12px}.nav .download{display:none}.hero-inner{grid-template-columns:1fr;gap:30px;padding:42px 22px 30px}.hero h1{font-size:44px;max-width:380px}.hero p{font-size:15px}.hero-visual{height:280px;max-width:440px;width:100%;padding:22px 35px 0;gap:18px}.hero-visual img{width:43%}.layout{padding:26px 18px 48px;gap:22px}.cards{grid-template-columns:1fr;gap:23px}.screenshot{height:490px;padding:25px 25px 0}.section-title>span{display:none}.section-title h2{font-size:26px}.finish{padding:22px;align-items:start;flex-direction:column}.card-copy{padding:22px}.modal-image{height:64dvh}.modal-top{padding:12px 15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{@page{size:A4 portrait;margin:12mm}body{background:white}.topbar,.hero,.sidebar,.section-title,.finish,footer,dialog{display:none!important}.layout{display:block;padding:0}.cards{display:block}.card{break-after:page;break-inside:avoid;border:0;border-radius:0;height:265mm}.card:last-child{break-after:auto}.screenshot{height:205mm;background:white;padding:0}.screenshot img{border:0;border-radius:0}.screenshot::after{display:none}.card-copy{padding:8mm 0 0}.card h3{font-size:20px}.card p{font-size:13px}}
+  body{font-family:Arial,"Helvetica Neue",system-ui,sans-serif}
+  .layout>*,.hero-inner>*,.card{min-width:0}
+  .hero-visual img{height:auto;flex-shrink:0}
+  .sidebar{max-width:100%;overflow:hidden}
+  .hero-caption{max-width:1240px}
+  .screenshot img{width:auto}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TXePro, về đầu trang">TXe<span>Pro</span></a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#huong-dan">Hướng dẫn tài xế</a>
+      <a class="download" href="huong-dan-tai-xe.pdf" download>Tải bản PDF ↗</a>
+    </nav>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Cẩm nang Tài xế</div>
+        <h1 id="page-title">Sẵn sàng lên đường.<br><span>Tự tin nhận chuyến.</span></h1>
+        <p>Làm quen với TXePro qua từng màn hình. Từ đăng xe trống, nhận đơn đến kết thúc hành trình, mọi thao tác đều có hướng dẫn ngay bên dưới ảnh.</p>
+        <a class="primary" href="#buoc-1">Bắt đầu hướng dẫn <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img src="tai-xe-01.png" alt="" width="828" height="1792">
+        <img src="tai-xe-no-don.png" alt="" width="828" height="1792">
+      </div>
+    </div>
+    <p class="hero-caption">Ảnh chụp trên iPhone · Tài khoản demo · Chuyến minh họa Huế → Đà Nẵng</p>
+  </section>
+  <main class="layout" id="huong-dan">
+    <aside class="sidebar" aria-label="Mục lục hướng dẫn">
+      <p>Hành trình của bạn</p>
+      <nav><a href="#buoc-1" data-step="1"><span>01</span>Đăng xe trống</a>
+<a href="#buoc-2" data-step="2"><span>02</span>Chọn phương tiện</a>
+<a href="#buoc-3" data-step="3"><span>03</span>Nhập lộ trình và thời gian</a>
+<a href="#buoc-4" data-step="4"><span>04</span>Kiểm tra giá cước</a>
+<a href="#buoc-5" data-step="5"><span>05</span>Xem tin đã đăng</a>
+<a href="#buoc-6" data-step="6"><span>06</span>Nhận nổ đơn</a>
+<a href="#buoc-7" data-step="7"><span>07</span>Mở chuyến đang thực hiện</a>
+<a href="#buoc-8" data-step="8"><span>08</span>Theo dõi đường đến điểm đón</a>
+<a href="#buoc-9" data-step="9"><span>09</span>Xác nhận tại điểm đón</a>
+<a href="#buoc-10" data-step="10"><span>10</span>Di chuyển đến điểm trả</a>
+<a href="#buoc-11" data-step="11"><span>11</span>Hoàn thành chuyến</a>
+<a href="#buoc-12" data-step="12"><span>12</span>Xem trạng thái hoàn thành</a></nav>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+      <div class="progress-label" id="progress-label">Bước 1 trên 12</div>
+    </aside>
+    <div>
+      <div class="section-title"><div><h2>Mỗi bước, một thao tác.</h2><p>Đọc mô tả dưới ảnh. Chạm vào ảnh để xem rõ hơn.</p></div><span>12 bước hướng dẫn</span></div>
+      <div class="cards">
+        <article class="card" id="buoc-1" aria-labelledby="title-1">
+          <button class="screenshot" type="button" data-index="0" aria-label="Phóng to ảnh bước 1, Đăng xe trống">
+            <img src="tai-xe-01.png" alt="Đăng xe trống trên iPhone thật" width="828" height="1792" loading="eager" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 01</div><h3 id="title-1">Đăng xe trống</h3><p>Tại trang chủ, bấm Đăng xe trống để bắt đầu tạo tin xe.</p></div>
+        </article>
+        <article class="card" id="buoc-2" aria-labelledby="title-2">
+          <button class="screenshot" type="button" data-index="1" aria-label="Phóng to ảnh bước 2, Chọn phương tiện">
+            <img src="tai-xe-chon-xe.png" alt="Chọn phương tiện trên iPhone thật" width="828" height="1792" loading="eager" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 02</div><h3 id="title-2">Chọn phương tiện</h3><p>Chọn phương tiện đã đăng ký phù hợp với chuyến đi của bạn.</p></div>
+        </article>
+        <article class="card" id="buoc-3" aria-labelledby="title-3">
+          <button class="screenshot" type="button" data-index="2" aria-label="Phóng to ảnh bước 3, Nhập lộ trình và thời gian">
+            <img src="tai-xe-dang-tin-day-du.png" alt="Nhập lộ trình và thời gian trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 03</div><h3 id="title-3">Nhập lộ trình và thời gian</h3><p>Chọn điểm nhận, điểm trả và khoảng thời gian xe sẵn sàng nhận chuyến.</p></div>
+        </article>
+        <article class="card" id="buoc-4" aria-labelledby="title-4">
+          <button class="screenshot" type="button" data-index="3" aria-label="Phóng to ảnh bước 4, Kiểm tra giá cước">
+            <img src="tai-xe-dang-tin-day-du.png" alt="Kiểm tra giá cước trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 04</div><h3 id="title-4">Kiểm tra giá cước</h3><p>Chọn giá cước, kiểm tra thông tin rồi bấm ĐĂNG TIN NGAY.</p></div>
+        </article>
+        <article class="card" id="buoc-5" aria-labelledby="title-5">
+          <button class="screenshot" type="button" data-index="4" aria-label="Phóng to ảnh bước 5, Xem tin đã đăng">
+            <img src="tai-xe-dang-thanh-cong.png" alt="Xem tin đã đăng trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 05</div><h3 id="title-5">Xem tin đã đăng</h3><p>Tin đăng thành công xuất hiện trong Danh sách. Giữ tin đang mở để khách có thể chọn xe.</p></div>
+        </article>
+        <article class="card" id="buoc-6" aria-labelledby="title-6">
+          <button class="screenshot" type="button" data-index="5" aria-label="Phóng to ảnh bước 6, Nhận nổ đơn">
+            <img src="tai-xe-no-don.png" alt="Nhận nổ đơn trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 06</div><h3 id="title-6">Nhận nổ đơn</h3><p>Kiểm tra giá cước, hành trình và thời gian còn lại. Bấm ĐỒNG Ý để nhận chuyến.</p></div>
+        </article>
+        <article class="card" id="buoc-7" aria-labelledby="title-7">
+          <button class="screenshot" type="button" data-index="6" aria-label="Phóng to ảnh bước 7, Mở chuyến đang thực hiện">
+            <img src="tai-xe-don-dang-chay.png" alt="Mở chuyến đang thực hiện trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 07</div><h3 id="title-7">Mở chuyến đang thực hiện</h3><p>Vào Danh sách → Đang thực hiện. Bấm Chi tiết để xem chuyến vừa nhận.</p></div>
+        </article>
+        <article class="card" id="buoc-8" aria-labelledby="title-8">
+          <button class="screenshot" type="button" data-index="7" aria-label="Phóng to ảnh bước 8, Theo dõi đường đến điểm đón">
+            <img src="tai-xe-den-diem-nhan.png" alt="Theo dõi đường đến điểm đón trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 08</div><h3 id="title-8">Theo dõi đường đến điểm đón</h3><p>Trong chi tiết chuyến, bấm Theo dõi để mở bản đồ. Bạn có thể nhắn tin hoặc gọi khách khi cần.</p></div>
+        </article>
+        <article class="card" id="buoc-9" aria-labelledby="title-9">
+          <button class="screenshot" type="button" data-index="8" aria-label="Phóng to ảnh bước 9, Xác nhận tại điểm đón">
+            <img src="tai-xe-toi-diem-nhan.png" alt="Xác nhận tại điểm đón trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 09</div><h3 id="title-9">Xác nhận tại điểm đón</h3><p>Khi đã tới điểm đón, ứng dụng hiển thị thông báo. Kiểm tra khách và làm theo yêu cầu xác nhận trên màn hình.</p></div>
+        </article>
+        <article class="card" id="buoc-10" aria-labelledby="title-10">
+          <button class="screenshot" type="button" data-index="9" aria-label="Phóng to ảnh bước 10, Di chuyển đến điểm trả">
+            <img src="tai-xe-dang-di-chuyen.png" alt="Chi tiết chuyến đang đưa khách đến điểm trả trên iPhone thật" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 10</div><h3 id="title-10">Di chuyển đến điểm trả</h3><p>Sau khi bắt đầu chuyến, theo dõi lộ trình đến điểm trả.</p></div>
+        </article>
+        <article class="card" id="buoc-11" aria-labelledby="title-11">
+          <button class="screenshot" type="button" data-index="10" aria-label="Phóng to ảnh bước 11, Hoàn thành chuyến">
+            <img src="tai-xe-toi-diem-tra.png" alt="Xác nhận tới điểm trả khách trên iPhone" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 11</div><h3 id="title-11">Hoàn thành chuyến</h3><p>Khi đã đến điểm trả và kết thúc chuyến, thực hiện bước hoàn thành theo hướng dẫn trong ứng dụng.</p></div>
+        </article>
+        <article class="card" id="buoc-12" aria-labelledby="title-12">
+          <button class="screenshot" type="button" data-index="11" aria-label="Phóng to ảnh bước 12, Xem trạng thái hoàn thành">
+            <img src="tai-xe-hoan-thanh.png" alt="Chuyến demo đã hoàn thành trong lịch sử Tài xế" width="828" height="1792" loading="lazy" decoding="async">
+          </button>
+          <div class="card-copy"><div class="step-number">Bước 12</div><h3 id="title-12">Xem trạng thái hoàn thành</h3><p>Mở Danh sách → Hoàn thành để kiểm tra chuyến đã kết thúc. Bấm vào chuyến để xem chi tiết.</p></div>
+        </article>
+      </div>
+      <section class="finish"><div><h2>Sẵn sàng cho chuyến tiếp theo?</h2><p>Bạn có thể quay lại bất kỳ bước nào khi cần xem lại thao tác.</p></div><a href="#buoc-1">Xem lại từ đầu ↑</a></section>
+    </div>
+  </main>
+  <footer>TXePro · Cẩm nang Tài xế · Hình ảnh từ chuyến demo phục vụ hướng dẫn sử dụng.</footer>
+  <dialog id="image-dialog" aria-labelledby="modal-title">
+    <div class="modal-top"><p id="modal-title"></p><button class="close" id="close-dialog" aria-label="Đóng ảnh">×</button></div>
+    <div class="modal-image"><img id="modal-image" alt=""></div>
+    <div class="modal-bottom"><button id="previous" type="button">← Bước trước</button><span id="image-count"></span><button id="next" type="button">Bước tiếp →</button></div>
+  </dialog>
+  <script>
+    const cards = [...document.querySelectorAll('.card')];
+    const dialog = document.querySelector('#image-dialog');
+    const image = document.querySelector('#modal-image');
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    let current = 0;
+    let lastTrigger = null;
+    function showImage(index) {
+      current = index;
+      const card = cards[index];
+      const source = card.querySelector('img');
+      image.src = source.getAttribute('src');
+      image.alt = source.alt;
+      document.querySelector('#modal-title').textContent = 'Bước ' + (index + 1) + ' · ' + card.querySelector('h3').textContent;
+      document.querySelector('#image-count').textContent = (index + 1) + ' / ' + cards.length;
+      previous.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+    }
+    document.querySelectorAll('.screenshot').forEach(button => button.addEventListener('click', () => {
+      lastTrigger = button;
+      showImage(Number(button.dataset.index));
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    }));
+    document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.style.overflow = '';
+      lastTrigger?.focus({preventScroll:true});
+    });
+    previous.addEventListener('click', () => showImage(current - 1));
+    next.addEventListener('click', () => showImage(current + 1));
+    document.addEventListener('keydown', event => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft' && current > 0) { event.preventDefault(); showImage(current - 1); }
+      if (event.key === 'ArrowRight' && current < cards.length - 1) { event.preventDefault(); showImage(current + 1); }
+    });
+    let scheduled = false;
+    function updateProgress() {
+      scheduled = false;
+      const active = cards.reduce((chosen, card, index) => card.getBoundingClientRect().top < window.innerHeight * .48 ? index : chosen, 0);
+      document.querySelectorAll('.sidebar a').forEach((link, index) => {
+        link.classList.toggle('active', index === active);
+        if (index === active) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      });
+      document.querySelector('#progress').style.width = ((active + 1) / cards.length * 100) + '%';
+      document.querySelector('#progress-label').textContent = 'Bước ' + (active + 1) + ' trên ' + cards.length;
+    }
+    addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } }, {passive:true});
+    addEventListener('resize', updateProgress);
+    updateProgress();
+  </script>
+</body>
+</html>

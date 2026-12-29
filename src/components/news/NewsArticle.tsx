@@ -43,6 +43,8 @@ export default function NewsArticleView({ article: remote, editorialId, unavaila
     : remote;
   if (unavailable || !article) return <main className={styles.articlePage}><div className={styles.empty}><BookOpen size={36} /><h1>{c("Chưa tải được bài viết", "This article could not be loaded", "暂时无法加载文章")}</h1><p>{c("Vui lòng thử tải lại trang hoặc đọc cẩm nang khác.", "Please reload the page or explore another guide.", "请刷新页面，或阅读其他指南。")}</p><Link href="/tin-tuc">{c("Về trang tin tức", "Back to articles", "返回资讯")}<ArrowUpRight size={18} /></Link></div></main>;
   const plainContent = newsPlainText(article.content || article.summary);
+  const guideKey = article.slug || article.id;
+  const appGuideRole = guideKey === "huong-dan-chu-hang-su-dung-txe-pro" ? "chu-hang" : guideKey === "huong-dan-tai-xe-su-dung-txe-pro" ? "tai-xe" : null;
   const parsedCms = article.readingGuide ? null : parseNewsContent(article.content || article.summary);
   const words = plainContent.split(/\s+/).filter(Boolean).length;
   const han = plainContent.match(/[\u3400-\u9fff]/g)?.length || 0;
@@ -57,7 +59,7 @@ export default function NewsArticleView({ article: remote, editorialId, unavaila
     try { await navigator.clipboard.writeText(window.location.href); setCopyState("copied"); }
     catch { setCopyState("failed"); }
   }
-  return <main className={styles.articlePage}>
+  return <main className={[styles.articlePage, appGuideRole && styles.editableGuide].filter(Boolean).join(" ")}>
     <nav className={styles.breadcrumb} aria-label={c("Đường dẫn", "Breadcrumb", "面包屑导航")}>
       <Link href="/">{c("Trang chủ", "Home", "首页")}</Link>
       <span aria-hidden="true">/</span>
@@ -76,7 +78,7 @@ export default function NewsArticleView({ article: remote, editorialId, unavaila
         </div>
         <span className={styles.copyStatus} role="status">{copyState === "failed" && c("Không thể sao chép tự động. Bạn có thể sao chép địa chỉ trên trình duyệt.", "Copy the address from your browser's address bar instead.", "请从浏览器地址栏复制链接。")}</span>
       </header>
-      <figure className={styles.articleCover}><NewsCover key={article.imageUrl} source={article.imageUrl} alt={article.title} sizes="(max-width: 1200px) 100vw, 1152px" priority /></figure>
+      {!appGuideRole && <figure className={styles.articleCover}><NewsCover key={article.imageUrl} source={article.imageUrl} alt={article.title} sizes="(max-width: 1200px) 100vw, 1152px" priority /></figure>}
       <div className={styles.articleLayout}>
         <div className={styles.body}>
           {(!article.editorial || article.originalLanguage === "vi") && language !== "vi" && <p className={styles.notice}>{c("", "This article is displayed in its original language.", "本文以原文语言显示。")}</p>}

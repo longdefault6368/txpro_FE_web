@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     const www = [{ type: "host" as const, value: "www.txepro.vn" }];
     return [
+      { source: "/huong-dan-txepro/chu-hang.html", destination: "/thong-tin/huong-dan-chu-hang", permanent: true },
+      { source: "/huong-dan-txepro/tai-xe.html", destination: "/thong-tin/huong-dan-tai-xe", permanent: true },
       { source: "/", has: www, destination: "https://txepro.vn/", permanent: true },
       { source: "/:path+", has: www, destination: "https://txepro.vn/:path+", permanent: true },
     ];

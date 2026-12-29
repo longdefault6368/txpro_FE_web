@@ -1,0 +1,180 @@
+{
+  "chu-hang": [
+    {
+      "title": "Mở Tìm xe ngay",
+      "text": "Từ trang chủ, bấm Tìm xe ngay để bắt đầu nhập nhu cầu di chuyển hoặc vận chuyển.",
+      "image": "chu-hang-home.png",
+      "alt": "Mở Tìm xe ngay trên iPhone thật"
+    },
+    {
+      "title": "Nhập thông tin chuyến",
+      "text": "Chọn ngày giờ, điểm nhận, điểm trả và loại phương tiện. Thêm ghi chú nếu bạn cần trao đổi thêm với tài xế.",
+      "image": "chu-hang-tim-xe.png",
+      "alt": "Nhập thông tin chuyến trên iPhone thật"
+    },
+    {
+      "title": "Tìm đúng địa chỉ",
+      "text": "Nhập tên đường hoặc địa điểm vào ô tìm kiếm. Chọn kết quả đúng với điểm nhận hoặc điểm trả của bạn.",
+      "image": "chu-hang-tim-dia-chi.png",
+      "alt": "Tìm đúng địa chỉ trên iPhone thật"
+    },
+    {
+      "title": "Xác nhận vị trí trên bản đồ",
+      "text": "Kiểm tra vị trí ghim trên bản đồ rồi bấm XÁC NHẬN VỊ TRÍ. Làm tương tự cho cả điểm nhận và điểm trả.",
+      "image": "chu-hang-ban-do.png",
+      "alt": "Xác nhận vị trí trên bản đồ trên iPhone thật"
+    },
+    {
+      "title": "Chọn thời gian cần xe",
+      "text": "Điều chỉnh ngày, giờ và phút theo lịch bạn cần. Bấm Xác nhận để lưu lựa chọn.",
+      "image": "chu-hang-thoi-gian.png",
+      "alt": "Chọn thời gian cần xe trên iPhone thật"
+    },
+    {
+      "title": "Chọn loại phương tiện",
+      "text": "Chọn loại xe phù hợp với nhu cầu. Ví dụ, chọn Ô tô cho chuyến chở khách.",
+      "image": "chu-hang-loai-xe.png",
+      "alt": "Chọn loại phương tiện trên iPhone thật"
+    },
+    {
+      "title": "Chọn số chỗ phù hợp",
+      "text": "Với Ô tô, chọn nhóm số chỗ cần sử dụng. Các nhóm phương tiện khác sẽ có lựa chọn tương ứng.",
+      "image": "chu-hang-so-cho.png",
+      "alt": "Chọn số chỗ phù hợp trên iPhone thật"
+    },
+    {
+      "title": "Kiểm tra trước khi tìm xe",
+      "text": "Đọc lại địa chỉ, thời gian và loại phương tiện. Khi thông tin đã đúng, bấm TÌM XE.",
+      "image": "chu-hang-kiem-tra-yeu-cau.png",
+      "alt": "Kiểm tra trước khi tìm xe trên iPhone thật"
+    },
+    {
+      "title": "Chọn xe trong kết quả",
+      "text": "Xem tài xế, biển số và giá cước. Bấm vào xe phù hợp để xem thông tin và tiếp tục đặt chuyến.",
+      "image": "chu-hang-ket-qua.png",
+      "alt": "Chọn xe trong kết quả trên iPhone thật"
+    },
+    {
+      "title": "Xác nhận đặt chuyến",
+      "text": "Kiểm tra thông tin tài xế, lộ trình, giá cước và hợp đồng điện tử. Bấm XÁC NHẬN & ĐẶT XE khi bạn đồng ý.",
+      "image": "chu-hang-xac-nhan-dat.png",
+      "alt": "Xác nhận đặt chuyến trên iPhone thật"
+    },
+    {
+      "title": "Chờ tài xế phản hồi",
+      "text": "Theo dõi thời gian phản hồi còn lại. Khi tài xế chấp nhận, ứng dụng sẽ thông báo cho bạn.",
+      "image": "chu-hang-cho-tai-xe.png",
+      "alt": "Chờ tài xế phản hồi trên iPhone thật"
+    },
+    {
+      "title": "Mở theo dõi đơn",
+      "text": "Khi hiện thông báo Tài xế đã nhận đơn, bấm Theo dõi đơn để xem hành trình.",
+      "image": "chu-hang-tai-xe-da-nhan.png",
+      "alt": "Mở theo dõi đơn trên iPhone thật"
+    },
+    {
+      "title": "Theo dõi tài xế đến đón",
+      "text": "Xem vị trí tài xế, lộ trình và trạng thái cập nhật. Bạn có thể bấm CHAT hoặc GỌI ĐIỆN để liên hệ.",
+      "image": "chu-hang-thong-tin-tai-xe.png",
+      "alt": "Theo dõi tài xế đến đón trên iPhone thật"
+    },
+    {
+      "title": "Nhận biết tài xế đã đến",
+      "text": "Khi tài xế đến điểm đón, trạng thái trên màn hình theo dõi được cập nhật. Kiểm tra tài xế và phương tiện trước khi bắt đầu chuyến.",
+      "image": "chu-hang-tai-xe-den-don.png",
+      "alt": "Nhận biết tài xế đã đến trên iPhone thật"
+    },
+    {
+      "title": "Theo dõi chuyến đang di chuyển",
+      "text": "Sau khi bắt đầu chuyến, theo dõi trạng thái Đang đưa khách đến điểm trả cùng thông tin tài xế và giá cước.",
+      "image": "chu-hang-dang-di-chuyen.png",
+      "alt": "Theo dõi chuyến đang di chuyển trên iPhone thật"
+    },
+    {
+      "title": "Xem chuyến đã hoàn thành",
+      "text": "Vào Đơn của bạn → Hoàn thành để xem lịch sử. Với chuyến chở khách trong hướng dẫn, hệ thống hoàn thành khi tài xế kết thúc chuyến.",
+      "image": "chu-hang-hoan-thanh.png",
+      "alt": "Xem chuyến đã hoàn thành trên iPhone thật"
+    },
+    {
+      "title": "Mở chi tiết và đánh giá",
+      "text": "Bấm vào chuyến đã hoàn thành để xem mã đơn, lộ trình và thông tin chuyến. Bạn có thể chọn Đánh giá để gửi nhận xét.",
+      "image": "chu-hang-chi-tiet-hoan-thanh.png",
+      "alt": "Mở chi tiết và đánh giá trên iPhone thật"
+    }
+  ],
+  "tai-xe": [
+    {
+      "title": "Đăng xe trống",
+      "text": "Tại trang chủ, bấm Đăng xe trống để bắt đầu tạo tin xe.",
+      "image": "tai-xe-01.png",
+      "alt": "Đăng xe trống trên iPhone thật"
+    },
+    {
+      "title": "Chọn phương tiện",
+      "text": "Chọn phương tiện đã đăng ký phù hợp với chuyến đi của bạn.",
+      "image": "tai-xe-chon-xe.png",
+      "alt": "Chọn phương tiện trên iPhone thật"
+    },
+    {
+      "title": "Nhập lộ trình và thời gian",
+      "text": "Chọn điểm nhận, điểm trả và khoảng thời gian xe sẵn sàng nhận chuyến.",
+      "image": "tai-xe-dang-tin-day-du.png",
+      "alt": "Nhập lộ trình và thời gian trên iPhone thật"
+    },
+    {
+      "title": "Kiểm tra giá cước",
+      "text": "Chọn giá cước, kiểm tra thông tin rồi bấm ĐĂNG TIN NGAY.",
+      "image": "tai-xe-dang-tin-day-du.png",
+      "alt": "Kiểm tra giá cước trên iPhone thật"
+    },
+    {
+      "title": "Xem tin đã đăng",
+      "text": "Tin đăng thành công xuất hiện trong Danh sách. Giữ tin đang mở để khách có thể chọn xe.",
+      "image": "tai-xe-dang-thanh-cong.png",
+      "alt": "Xem tin đã đăng trên iPhone thật"
+    },
+    {
+      "title": "Nhận nổ đơn",
+      "text": "Kiểm tra giá cước, hành trình và thời gian còn lại. Bấm ĐỒNG Ý để nhận chuyến.",
+      "image": "tai-xe-no-don.png",
+      "alt": "Nhận nổ đơn trên iPhone thật"
+    },
+    {
+      "title": "Mở chuyến đang thực hiện",
+      "text": "Vào Danh sách → Đang thực hiện. Bấm Chi tiết để xem chuyến vừa nhận.",
+      "image": "tai-xe-don-dang-chay.png",
+      "alt": "Mở chuyến đang thực hiện trên iPhone thật"
+    },
+    {
+      "title": "Theo dõi đường đến điểm đón",
+      "text": "Trong chi tiết chuyến, bấm Theo dõi để mở bản đồ. Bạn có thể nhắn tin hoặc gọi khách khi cần.",
+      "image": "tai-xe-den-diem-nhan.png",
+      "alt": "Theo dõi đường đến điểm đón trên iPhone thật"
+    },
+    {
+      "title": "Xác nhận tại điểm đón",
+      "text": "Khi đã tới điểm đón, ứng dụng hiển thị thông báo. Kiểm tra khách và làm theo yêu cầu xác nhận trên màn hình.",
+      "image": "tai-xe-toi-diem-nhan.png",
+      "alt": "Xác nhận tại điểm đón trên iPhone thật"
+    },
+    {
+      "title": "Di chuyển đến điểm trả",
+      "text": "Sau khi bắt đầu chuyến, theo dõi lộ trình đến điểm trả.",
+      "image": "tai-xe-dang-di-chuyen.png",
+      "alt": "Chi tiết chuyến đang đưa khách đến điểm trả trên iPhone thật"
+    },
+    {
+      "title": "Hoàn thành chuyến",
+      "text": "Khi đã đến điểm trả và kết thúc chuyến, thực hiện bước hoàn thành theo hướng dẫn trong ứng dụng.",
+      "image": "tai-xe-toi-diem-tra.png",
+      "alt": "Xác nhận tới điểm trả khách trên iPhone"
+    },
+    {
+      "title": "Xem trạng thái hoàn thành",
+      "text": "Mở Danh sách → Hoàn thành để kiểm tra chuyến đã kết thúc. Bấm vào chuyến để xem chi tiết.",
+      "image": "tai-xe-hoan-thanh.png",
+      "alt": "Chuyến demo đã hoàn thành trong lịch sử Tài xế"
+    }
+  ]
+}

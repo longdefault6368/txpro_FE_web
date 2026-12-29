@@ -1,0 +1,39 @@
+.guide { --guide-border: #e2e8f0; --guide-muted: #64748b; --guide-panel: #fff; --guide-image: #f1f5f9; --guide-active: #eff6ff; --guide-blue: #1d4ed8; }
+/* Keep document scrolling so the sidebar sticks to the viewport. */
+:global(html):has(.guide), :global(body):has(.guide) { overflow-x: clip; overflow-y: visible; }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 32px; margin-top: 36px; }
+.sidebar { position: sticky; top: 110px; border: 1px solid var(--guide-border); border-radius: 20px; padding: 20px 12px 12px; background: var(--guide-panel); max-height: calc(100dvh - 136px); overflow-y: auto; scrollbar-width: thin; }
+.menuTitle { padding: 0 10px; font-size: 16px; font-weight: 700; }
+.progressLabel { padding: 0 10px; margin-top: 8px; color: var(--guide-muted); font-size: 13px; }
+.progress { display: block; width: calc(100% - 20px); height: 5px; margin: 12px 10px 18px; border: 0; border-radius: 9px; overflow: hidden; background: var(--guide-border); accent-color: var(--guide-blue); }
+.progress::-webkit-progress-bar { background: var(--guide-border); }
+.progress::-webkit-progress-value { background: var(--guide-blue); }
+.progress::-moz-progress-bar { background: var(--guide-blue); }
+.menu { display: grid; gap: 4px; }
+.menu a { display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 10px; font-size: 13px; line-height: 1.5; text-decoration: none; transition: background .18s, color .18s; }
+.menu a span { color: var(--guide-muted); font-size: 12px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.menu a:hover, .menu a[aria-current="step"] { background: var(--guide-active); color: var(--guide-blue); }
+.menu a[aria-current="step"] { font-weight: 700; }
+.menu a[aria-current="step"] span { color: inherit; }
+.menu a:focus-visible { outline: 2px solid var(--guide-blue); outline-offset: 2px; }
+.steps { display: grid; gap: 28px; min-width: 0; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--guide-border); border-radius: 22px; scroll-margin-top: 120px; background: var(--guide-panel); }
+.imageArea { display: flex; align-items: center; justify-content: center; padding: 28px 20px; min-width: 0; background: var(--guide-image); }
+.copy { align-self: center; padding: 28px; min-width: 0; }
+.mobileMenu { display: none; }
+@media (prefers-color-scheme: dark) {
+  .guide { --guide-border: #334155; --guide-muted: #a8b7c9; --guide-panel: #0f172a; --guide-image: #1e293b; --guide-active: #172d50; --guide-blue: #93c5fd; }
+}
+@media (max-width: 1023px) {
+  .layout { grid-template-columns: 240px minmax(0, 1fr); gap: 20px; }
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .copy { padding: 24px; }
+}
+@media (max-width: 767px) {
+  .layout { display: block; margin-top: 24px; }
+  .sidebar { display: none; }
+  .mobileMenu { display: block; border: 1px solid var(--guide-border); border-radius: 16px; padding: 18px; }
+  .mobileMenu nav { margin-top: 16px; max-height: 320px; overflow-y: auto; }
+  .imageArea { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu a { transition: none; } }
