@@ -6,6 +6,7 @@ import { ROUTE_SLUGS } from "./routes-data";
 import { SERVICE_SLUGS } from "./services-data";
 
 const PUBLIC_PAGES = [
+  "/tai-ung-dung",
   "/",
   "/dich-vu",
   ...SERVICE_SLUGS.map((slug) => "/dich-vu/" + slug),

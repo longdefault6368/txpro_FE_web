@@ -13,12 +13,12 @@ function StoreIcon({ platform }: { platform: AppPlatform }) {
     <path d="M16.3 1.1c.2 1.6-.4 3-1.3 4-1 1-2.3 1.6-3.6 1.5-.2-1.5.5-3 1.4-4 1-1 2.4-1.5 3.5-1.5ZM19.7 18c-.6 1.4-.9 2-1.7 3.2-1.1 1.6-2.5 3.5-4.2 3.5-1.4 0-1.8-.9-3.7-.9s-2.4.9-3.8.9c-1.7 0-3-1.7-4.1-3.3C-.8 17-.8 12 1.1 9c1.3-2.1 3.4-3.3 5.5-3.3 1.6 0 2.7.9 4 .9 1.2 0 2.1-.9 4-.9 1.6 0 3.4.9 4.7 2.5-4.1 2.3-3.4 8.2.4 9.8Z" transform="translate(2 1) scale(.82)" />
   </svg>;
 }
-export default function AppStoreLinks() {
+export default function AppStoreLinks({ fallbackUrls = {} }: { fallbackUrls?: { android?: string; ios?: string } } = {}) {
   const { language } = useLanguage();
   const { companyInfo } = useCompanyInfo();
   const c = (vi: string, en: string, zh: string) => language === "en" ? en : language === "zh" ? zh : vi;
-  const stores = [{ platform: "android" as const, raw: companyInfo.googlePlayUrl || '', name: "Google Play" },
-    { platform: "ios" as const, raw: companyInfo.appStoreUrl || '', name: "App Store" }];
+  const stores = [{ platform: "android" as const, raw: companyInfo.googlePlayUrl || fallbackUrls.android || '', name: "Google Play" },
+    { platform: "ios" as const, raw: companyInfo.appStoreUrl || fallbackUrls.ios || '', name: "App Store" }];
   const configured = stores.every(store => appDownloadLink(store.raw, store.platform).available);
   return <div className={s.wrapper}>
     <div className={s.links} aria-label={c("Tải ứng dụng TXE PRO", "Download the TXE PRO app", "下载 TXE PRO 应用")}>
