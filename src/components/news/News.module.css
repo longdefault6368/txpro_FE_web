@@ -93,7 +93,7 @@
 .editableGuide .body{grid-column:2;grid-row:1;min-width:0}
 :global(html):has(.editableGuide),:global(body):has(.editableGuide){overflow-x:clip;overflow-y:visible}
 .editableGuide .cmsFigure{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin:20px 6px;padding:16px 10px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:18px}
-.editableGuide .cmsFigure .cover{aspect-ratio:auto;height:450px;border:0;background:transparent}
+.editableGuide .cmsFigure .cover{aspect-ratio:auto;height:380px;border:0;background:transparent}
 .editableGuide .cmsFigure .cover img{object-fit:contain;transform:none}
 @media(max-width:900px){.editableGuide .articleLayout{grid-template-columns:220px minmax(0,1fr);gap:22px}.editableGuide .aside{position:sticky;grid-row:1}.editableGuide .cmsFigure{width:100%;margin:18px 0}}
 @media(max-width:700px){.editableGuide .articleLayout{display:flex;flex-direction:column}.editableGuide .aside{position:static;width:100%;max-height:300px}.editableGuide .body{width:100%}}
@@ -113,7 +113,7 @@
 .cmsBody hr{border:0;border-top:1px solid #e1e8f0;margin:28px 0}
 .cardNote{margin:24px 0;padding:18px 22px;border:1px solid #f7e3b5;border-left:4px solid #d97706;border-radius:12px;background:#fffbeb;color:#6c4209;font-size:15px;line-height:1.8}
 .cardHighlight{margin:24px 0;padding:18px 22px;border:1px solid #cfe0fb;border-left:4px solid var(--blue);border-radius:12px;background:#eff6ff;color:#1b3b6f;font-size:15px;line-height:1.8}
-.cmsFigure{margin:28px 0}
+.cmsFigure{margin:24px 0;padding:10px;border:1px solid #d7e1ed;border-radius:18px}
 .cmsFigure .cover{aspect-ratio:16/10;border-radius:16px;border:1px solid #e1e8f0;background:#f0f5fa}
 .cmsFigure figcaption{font-size:13px;line-height:1.6;color:var(--muted);text-align:center;margin-top:10px}
 .tableWrap{margin:24px 0;overflow-x:auto;border:1px solid #dde6f0;border-radius:12px}
