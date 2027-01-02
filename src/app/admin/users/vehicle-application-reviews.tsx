@@ -18,6 +18,8 @@ const reasons: Record<string, string> = {
   required_images_missing: "Cần kiểm tra ảnh hồ sơ",
   registration_unclear: "Ảnh cà vẹt chưa rõ",
   registration_plate_mismatch: "Biển số nhập và cà vẹt không khớp",
+  plate_declared_for_review: "Biển số do tài xế nhập. Cần đối chiếu với ảnh cà vẹt.",
+  manual_approval_configured: "Hồ sơ được chuyển đến admin theo chế độ duyệt tay.",
   vehicle_group_mismatch: "Nhóm phương tiện không khớp",
   vehicle_photo_unclear: "Ảnh phương tiện chưa rõ biển số",
   vehicle_plate_mismatch: "Biển số trên ảnh xe và cà vẹt không khớp",
